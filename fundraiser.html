@@ -38,6 +38,22 @@
   .donate-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:opacity .2s}
   .donate-btn:hover{opacity:.85}
 
+  /* ABOUT SECTION */
+  .about-section{background:var(--surface);border-top:3px solid var(--green);padding:48px 24px;margin-bottom:0}
+  .about-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  @media(max-width:640px){.about-inner{grid-template-columns:1fr;gap:32px}}
+  .about-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  .about-inner h2{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:1.05;margin-bottom:16px;letter-spacing:.03em}
+  .about-inner p{color:var(--muted);font-size:.95rem;margin-bottom:14px;line-height:1.65}
+  .about-inner p:last-child{margin-bottom:0}
+  .about-donate{background:var(--surface2);border:1px solid #2a2a2a;padding:28px}
+  .about-donate h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:12px;letter-spacing:.03em}
+  .about-donate p{color:var(--muted);font-size:.9rem;margin-bottom:20px;line-height:1.6}
+  .about-donate .donate-btn{display:block;text-align:center;margin-bottom:12px}
+  .charity-note{font-size:.8rem;color:var(--muted);border-top:1px solid #2a2a2a;padding-top:12px;margin-top:4px}
+  .activities{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .activity-tag{background:rgba(45,122,58,.15);border:1px solid rgba(45,122,58,.3);color:#7dd98a;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px}
+
   /* PROGRESS SECTION */
   .section{padding:60px 24px;max-width:900px;margin:0 auto}
   .targets{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
@@ -106,6 +122,36 @@
   <h1>Walking Home<br>for <span>Christmas</span></h1>
   <p class="hero-lead">This Christmas, Crazy Strength is covering 1,300 miles collectively and raising £750 for veterans. Every step counts — log yours below.</p>
   <a href="https://walking-home.walkingwiththewounded.org.uk/teams/crazy-strength" target="_blank" rel="noopener" class="donate-btn">Donate Now</a>
+</div>
+
+<!-- ABOUT THE CHALLENGE -->
+<div class="about-section">
+  <div class="about-inner">
+    <div>
+      <div class="about-eyebrow">The Challenge</div>
+      <h2>What We're Doing and Why</h2>
+      <p>This Christmas, Crazy Strength has taken on Walking With The Wounded's national <strong>Walking Home for Christmas</strong> campaign. As a gym community, we've been challenged to collectively cover over 1,300 miles and raise £750 to support veterans.</p>
+      <p>Walking With The Wounded supports veterans who are struggling to transition back into civilian life — providing mental health support, employment programmes, and long-term rehabilitation. These are people who served. They deserve proper support when they come home.</p>
+      <p>Every mile counts. Walking the dog, Christmas shopping, warming up before class, a family walk — log it all. The team already clocked five miles on the first morning. We're off the mark.</p>
+      <p>What Craig would love to see is every part of the gym involved — Cubs, Legends, Ladies That Lift, Weightlifting, Powerlifting, Open Gym members, and the coaching team. It doesn't matter whether you contribute one mile or a hundred. This is about what we achieve together.</p>
+      <div class="activities">
+        <span class="activity-tag">Walking</span>
+        <span class="activity-tag">Running</span>
+        <span class="activity-tag">Cycling</span>
+        <span class="activity-tag">Rowing</span>
+        <span class="activity-tag">Skiing</span>
+        <span class="activity-tag">It all counts</span>
+      </div>
+    </div>
+    <div>
+      <div class="about-donate">
+        <h3>Donate to the Team</h3>
+        <p>A minimum donation of £5 gets you in. Every pound goes directly to Walking With The Wounded's work supporting veterans across the UK.</p>
+        <a href="https://walking-home.walkingwiththewounded.org.uk/teams/crazy-strength" target="_blank" rel="noopener" class="donate-btn">Donate to Crazy Strength's Team</a>
+        <p class="charity-note">Walking With The Wounded is a registered UK charity (No. 1153867) supporting veterans with mental health, employment, and rehabilitation programmes.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="section">
