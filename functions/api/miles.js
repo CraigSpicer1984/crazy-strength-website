@@ -46,12 +46,14 @@ export async function onRequestPost(context) {
     const raw = await context.env.FUNDRAISER_KV.get('entries');
     const entries = raw ? JSON.parse(raw) : [];
 
+    const entryDate = body.date && /^\d{4}-\d{2}-\d{2}$/.test(body.date) ? body.date : new Date().toISOString().split('T')[0];
+
     const entry = {
       id: Date.now(),
       name: name.trim().substring(0, 100),
       activity: (activity || 'Walking').trim().substring(0, 100),
       miles: Math.round(Number(miles) * 10) / 10,
-      date: new Date().toISOString().split('T')[0],
+      date: entryDate,
     };
 
     entries.unshift(entry); // newest first

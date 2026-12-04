@@ -241,9 +241,10 @@
           <input type="number" id="miles" name="miles" placeholder="5" min="0.1" max="500" step="0.1" required>
         </div>
       </div>
-      <div class="field" style="margin-bottom:16px">
-        <label for="activity">Activity</label>
-        <select id="activity" name="activity">
+      <div class="form-row">
+        <div class="field">
+          <label for="activity">Activity</label>
+          <select id="activity" name="activity">
           <option value="Walking">Walking</option>
           <option value="Running">Running</option>
           <option value="Cycling">Cycling</option>
@@ -251,6 +252,11 @@
           <option value="Skiing">Skiing</option>
           <option value="Other">Other</option>
         </select>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
       </div>
       <button type="submit" class="submit-btn" id="submitBtn">Add My Miles</button>
       <div class="form-msg" id="formMsg"></div>
@@ -347,6 +353,7 @@ document.getElementById('milesForm').addEventListener('submit', async (e) => {
     name: document.getElementById('name').value,
     activity: document.getElementById('activity').value,
     miles: parseFloat(document.getElementById('miles').value),
+    date: document.getElementById('date').value,
   };
 
   try {
@@ -374,6 +381,9 @@ document.getElementById('milesForm').addEventListener('submit', async (e) => {
     btn.textContent = 'Add My Miles';
   }
 });
+
+// Set today as default date
+document.getElementById('date').value = new Date().toISOString().split('T')[0];
 
 loadEntries();
 </script>
