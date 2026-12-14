@@ -55,8 +55,8 @@
   .activity-tag{background:rgba(45,122,58,.15);border:1px solid rgba(45,122,58,.3);color:#7dd98a;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px}
 
   /* PROGRESS SECTION */
-  .section{padding:60px 24px;max-width:900px;margin:0 auto}
-  .targets{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+  .section{padding:60px 24px;max-width:1120px;margin:0 auto}
+  .targets{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 auto 48px;max-width:900px}
   @media(max-width:500px){.targets{grid-template-columns:1fr}}
   .target-card{background:var(--surface);border:1px solid #2a2a2a;padding:24px;text-align:center}
   .target-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
@@ -103,6 +103,28 @@
   .entry-miles span{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;color:var(--muted);margin-left:3px}
   .no-entries{color:var(--muted);font-size:.95rem;padding:24px 0;text-align:center}
   .loading-msg{color:var(--muted);font-size:.9rem;text-align:center;padding:24px 0}
+
+  /* SPLIT LAYOUT + LEADERBOARD */
+  .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .split .form-section{padding:32px}
+  @media(max-width:500px){.split .form-section{padding:24px}}
+  .board{background:var(--surface);border:1px solid #2a2a2a;padding:32px;position:sticky;top:24px}
+  @media(max-width:860px){.board{position:static}}
+  .board h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin-bottom:6px;letter-spacing:.03em}
+  .board-sub{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  .lb{list-style:none;margin:0;padding:0}
+  .lb-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e1e1e}
+  .lb-row:last-child{border-bottom:none}
+  .lb-rank{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--muted);text-align:center;line-height:1}
+  .lb-row.top1 .lb-rank{color:var(--gold)}
+  .lb-row.top2 .lb-rank{color:#c0c0c0}
+  .lb-row.top3 .lb-rank{color:#cd7f32}
+  .lb-name{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb-detail{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .lb-miles{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--green);white-space:nowrap}
+  .lb-miles span{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;color:var(--muted);margin-left:3px}
+  .lb-row.top1 .lb-miles{color:var(--gold)}
 
   /* FOOTER */
   footer{border-top:1px solid #1e1e1e;padding:40px 24px;text-align:center;color:var(--muted);font-size:.82rem}
@@ -226,6 +248,9 @@
     <p style="color:var(--muted);font-size:.85rem;margin-top:12px">Decorations and lights fill up as we approach 1,300 miles</p>
   </div>
 
+  <div class="split">
+  <div class="split-left">
+
   <!-- SUBMISSION FORM -->
   <div class="form-section">
     <h2>Log Your Miles</h2>
@@ -271,6 +296,19 @@
     </div>
   </div>
 
+  </div><!-- /split-left -->
+
+  <!-- LEADERBOARD -->
+  <aside class="board">
+    <h2>Leaderboard</h2>
+    <p class="board-sub">Top 10 by total miles logged</p>
+    <ol id="leaderboard" class="lb">
+      <li class="loading-msg">Loading leaderboard…</li>
+    </ol>
+  </aside>
+
+  </div><!-- /split -->
+
 </div>
 
 <footer>
@@ -288,6 +326,7 @@ async function loadEntries() {
     const data = await r.json();
     renderTotals(data.totalMiles || 0);
     renderEntries(data.entries || []);
+    renderLeaderboard(data.entries || []);
   } catch {
     document.getElementById('entryList').innerHTML = '<div class="no-entries">Could not load entries. Try refreshing.</div>';
   }
@@ -328,6 +367,37 @@ function renderEntries(entries) {
       </div>
       <div class="entry-miles">${e.miles % 1 === 0 ? e.miles : e.miles.toFixed(1)}<span>mi</span></div>
     </div>
+  `).join('');
+}
+
+function renderLeaderboard(entries) {
+  const el = document.getElementById('leaderboard');
+  const byName = new Map();
+  entries.forEach(e => {
+    const key = String(e.name).trim().toLowerCase();
+    if (!key) return;
+    const cur = byName.get(key) || { name: String(e.name).trim(), miles: 0, count: 0 };
+    cur.miles += Number(e.miles) || 0;
+    cur.count += 1;
+    byName.set(key, cur);
+  });
+  const top = [...byName.values()]
+    .map(p => ({ ...p, miles: Math.round(p.miles * 10) / 10 }))
+    .sort((a, b) => b.miles - a.miles || a.name.localeCompare(b.name))
+    .slice(0, 10);
+  if (!top.length) {
+    el.innerHTML = '<li class="no-entries">No miles logged yet — be the first on the board!</li>';
+    return;
+  }
+  el.innerHTML = top.map((p, i) => `
+    <li class="lb-row${i < 3 ? ' top' + (i + 1) : ''}">
+      <div class="lb-rank">${i + 1}</div>
+      <div>
+        <div class="lb-name">${esc(p.name)}</div>
+        <div class="lb-detail">${p.count} ${p.count === 1 ? 'entry' : 'entries'}</div>
+      </div>
+      <div class="lb-miles">${p.miles % 1 === 0 ? p.miles : p.miles.toFixed(1)}<span>mi</span></div>
+    </li>
   `).join('');
 }
 
