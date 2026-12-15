@@ -73,28 +73,61 @@
   .tree-section{text-align:center;margin-bottom:48px}
   .tree-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:24px;letter-spacing:.05em}
   .tree-wrap{display:inline-block;position:relative}
-  svg.tree{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+  svg.tree{width:100%;max-width:960px;aspect-ratio:720/270;display:block;margin:0 auto;border-radius:14px}
+  @media(max-width:700px){svg.tree{aspect-ratio:1.6}}
   .tree-core{filter:drop-shadow(0 0 20px rgba(45,122,58,.3))}
   .tree-wrap{display:block}
-  .bonus{opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+  .bonus{opacity:0;transition:opacity 1.8s ease;pointer-events:none}
   .bonus.on{opacity:1}
   .flake{fill:#fff;animation:fall linear infinite}
-  @keyframes fall{from{transform:translate(0,-10px)}to{transform:translate(14px,280px)}}
+  .confetti{animation:fall linear infinite}
+  @keyframes fall{from{transform:translate(0,-10px)}to{transform:translate(14px,285px)}}
   .twinkle{animation:twinkle 1.9s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
-  .sleigh{animation:fly 18s linear infinite}
-  @keyframes fly{from{transform:translateX(-150px)}to{transform:translateX(340px)}}
+  .sleigh{animation:fly 24s linear infinite}
+  @keyframes fly{from{transform:translateX(-340px)}to{transform:translateX(540px)}}
   .smoke{fill:#9aa3a8;animation:rise 4.5s ease-out infinite}
   @keyframes rise{from{transform:translateY(0);opacity:.55}to{transform:translateY(-26px);opacity:0}}
-  .tree-note{color:var(--muted);font-size:.85rem;margin-top:12px}
-  .home-msg{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:.06em;color:var(--gold);margin-top:8px;display:none}
+  .aurora-a{animation:sway 15s ease-in-out infinite alternate}
+  .aurora-b{animation:sway 11s ease-in-out infinite alternate-reverse}
+  @keyframes sway{from{transform:translateX(-22px);opacity:.45}to{transform:translateX(22px);opacity:.95}}
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .55s ease-in-out infinite alternate}
+  @keyframes flicker{from{transform:scale(1,1)}to{transform:scale(.82,1.22)}}
+  .ember{animation:ember 2.4s ease-out infinite}
+  @keyframes ember{from{transform:translate(0,0);opacity:1}to{transform:translate(7px,-38px);opacity:0}}
+  .burst{opacity:0;animation:burst 3.8s ease-out infinite}
+  @keyframes burst{0%{transform:scale(.05);opacity:0}8%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.18);opacity:0}}
+  .lantern{animation:lift linear infinite}
+  @keyframes lift{0%{transform:translate(0,0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate(26px,-275px);opacity:0}}
+  .rays{animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nod{transform-box:fill-box;transform-origin:0% 100%;animation:graze 8s ease-in-out infinite}
+  @keyframes graze{0%,50%,100%{transform:rotate(0)}62%,84%{transform:rotate(36deg)}}
+  .blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .target-steps{margin:14px 0 4px;font-size:.95rem;color:var(--muted)}
+  .target-steps strong{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--ink);font-weight:400;margin-right:6px}
+  .target-steps span{display:block;font-size:.78rem;margin-top:2px}
+  .tree-note{color:var(--muted);font-size:.9rem;margin-top:14px}
+  .home-msg{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.06em;color:var(--gold);margin-top:8px;display:none}
   .home-msg.on{display:block}
+  .unlock-list{max-width:520px;margin:14px auto 0;text-align:left;font-size:.9rem}
+  .unlock-list summary{cursor:pointer;color:var(--ink);text-align:center;font-weight:600;list-style:none;padding:8px}
+  .unlock-list summary::-webkit-details-marker{display:none}
+  .unlock-list ol{list-style:none;margin:8px 0 0;padding:0}
+  .unlock-list li{display:flex;gap:12px;padding:8px 4px;border-bottom:1px solid #1e1e1e;color:#6d6d6d}
+  .unlock-list li .mi{margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.04em}
+  .unlock-list li.done{color:var(--ink)}
+  .unlock-list li.done .tick{color:var(--green)}
+  .unlock-list li.next{color:var(--muted)}
   @media(prefers-reduced-motion:reduce){
-    .flake,.twinkle,.sleigh,.smoke{animation:none}
-    .flake{transform:translateY(var(--y,100px))}
+    .flake,.confetti,.twinkle,.sleigh,.smoke,.aurora-a,.aurora-b,.flame,.ember,.burst,.lantern,.rays,.nod,.blink{animation:none}
+    .flake,.confetti{transform:translateY(var(--y,100px))}
     .sleigh{transform:translateX(190px)}
     .twinkle{opacity:.9}
     .smoke{opacity:.35}
+    .burst{opacity:.85}
+    .lantern{opacity:.9;transform:translateY(var(--y,-100px))}
     .bonus{transition:none}
   }
 
@@ -230,6 +263,7 @@
       <div class="target-label">Miles Covered</div>
       <div class="target-num miles" id="totalMiles">0</div>
       <div class="target-of" id="milesOf">of 1,300 miles</div>
+      <div class="target-steps"><strong id="totalSteps">0</strong> steps<span>roughly, at 2,000 steps per mile</span></div>
       <div class="progress-bar-wrap">
         <div class="progress-bar miles-bar" id="milesBar" style="width:0%"></div>
       </div>
@@ -248,11 +282,59 @@
   <div class="tree-section">
     <div class="tree-title">Progress Tree</div>
     <div class="tree-wrap">
-      <svg class="tree" viewBox="-80 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Christmas tree that fills with decorations as the team logs miles">
+      <svg class="tree" viewBox="-260 0 720 270" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Winter landscape around a Christmas tree that grows as the team logs miles">
         <defs>
           <radialGradient id="winGlow"><stop offset="0" stop-color="#ffd966" stop-opacity=".55"/><stop offset="1" stop-color="#ffd966" stop-opacity="0"/></radialGradient>
+          <radialGradient id="fireGlow"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonGlow"><stop offset="0" stop-color="#f6f1d3" stop-opacity=".45"/><stop offset="1" stop-color="#f6f1d3" stop-opacity="0"/></radialGradient>
+          <radialGradient id="starGlow"><stop offset="0" stop-color="#ffe066" stop-opacity=".7"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset="1" stop-color="#223566"/></linearGradient>
+          <linearGradient id="auroraG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dffa0" stop-opacity="0"/><stop offset=".45" stop-color="#3dffa0" stop-opacity=".5"/><stop offset="1" stop-color="#2bd9c0" stop-opacity="0"/></linearGradient>
+          <linearGradient id="auroraP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6bff" stop-opacity="0"/><stop offset=".5" stop-color="#7a8bff" stop-opacity=".4"/><stop offset="1" stop-color="#3dffd0" stop-opacity="0"/></linearGradient>
         </defs>
-        <!-- 1,700: Santa's sleigh (flies behind the tree) -->
+
+        <!-- 2,300: night sky, stars and moon -->
+        <g id="bSky" class="bonus">
+          <rect x="-260" y="0" width="720" height="270" fill="url(#skyGrad)"/>
+          <g id="starField"></g>
+          <circle cx="360" cy="52" r="36" fill="url(#moonGlow)"/>
+          <circle cx="360" cy="52" r="15" fill="#f6f1d3"/>
+          <circle cx="363" cy="47" r="3" fill="#e2dcb8"/><circle cx="355" cy="56" r="2.2" fill="#e2dcb8"/><circle cx="367" cy="57" r="1.5" fill="#e2dcb8"/>
+        </g>
+
+        <!-- 3,000: northern lights -->
+        <g id="bAurora" class="bonus">
+          <path class="aurora-a" d="M-260,70 C-170,20 -90,90 0,45 S170,15 260,60 S400,35 460,55 L460,120 C390,150 330,95 250,125 S110,150 20,115 S-170,140 -260,110 Z" fill="url(#auroraG)"/>
+          <path class="aurora-b" d="M-260,40 C-150,85 -60,10 40,55 S190,80 290,30 S410,70 460,40 L460,85 C380,115 300,60 200,100 S60,95 -40,75 S-190,105 -260,80 Z" fill="url(#auroraP)"/>
+        </g>
+
+        <!-- 3,250: distant mountains -->
+        <g id="bMountains" class="bonus">
+          <polygon points="-260,262 -260,140 -215,105 -175,140 -130,90 -80,145 -30,120 20,160 70,130 120,165 170,115 225,160 270,95 320,150 365,118 410,155 460,125 460,262" fill="#19254d"/>
+          <polygon points="-215,105 -229,129 -221.3,123.72 -215,131.4 -208.7,123.72 -201,129" fill="#d3dbef"/>
+          <polygon points="-130,90 -144,114 -136.3,108.72 -130,116.4 -123.7,108.72 -116,114" fill="#d3dbef"/>
+          <polygon points="-30,120 -44,144 -36.3,138.72 -30,146.4 -23.7,138.72 -16,144" fill="#d3dbef"/>
+          <polygon points="70,130 56,154 63.7,148.72 70,156.4 76.3,148.72 84,154" fill="#d3dbef"/>
+          <polygon points="170,115 156,139 163.7,133.72 170,141.4 176.3,133.72 184,139" fill="#d3dbef"/>
+          <polygon points="270,95 256,119 263.7,113.72 270,121.4 276.3,113.72 284,119" fill="#d3dbef"/>
+          <polygon points="365,118 351,142 358.7,136.72 365,144.4 371.3,136.72 379,142" fill="#d3dbef"/>
+          <polygon points="-260,262 -260,195 -215,170 -170,200 -120,178 -70,205 -20,190 30,210 80,195 130,212 190,185 240,208 300,180 350,205 410,185 460,200 460,262" fill="#101936"/>
+          <polygon points="-215,170 -223,184 -218.6,180.92 -215,185.4 -211.4,180.92 -207,184" fill="#a9b5d6"/>
+          <polygon points="-120,178 -128,192 -123.6,188.92 -120,193.4 -116.4,188.92 -112,192" fill="#a9b5d6"/>
+          <polygon points="-20,190 -28,204 -23.6,200.92 -20,205.4 -16.4,200.92 -12,204" fill="#a9b5d6"/>
+          <polygon points="80,195 72,209 76.4,205.92 80,210.4 83.6,205.92 88,209" fill="#a9b5d6"/>
+          <polygon points="190,185 182,199 186.4,195.92 190,200.4 193.6,195.92 198,199" fill="#a9b5d6"/>
+          <polygon points="300,180 292,194 296.4,190.92 300,195.4 303.6,190.92 308,194" fill="#a9b5d6"/>
+          <polygon points="410,185 402,199 406.4,195.92 410,200.4 413.6,195.92 418,199" fill="#a9b5d6"/>
+        </g>
+
+        <!-- 4,000: fireworks (built in script) -->
+        <g id="bFireworks" class="bonus"></g>
+
+        <!-- 4,500: floating lanterns (built in script) -->
+        <g id="bLanterns" class="bonus"></g>
+
+        <!-- 2,100: Santa's sleigh (flies behind the tree) -->
         <g id="bSleigh" class="bonus"><g class="sleigh"><g transform="translate(0,14)">
           <path d="M0,16 h22 q4,0 4,-6 v-6 h-5 v5 h-17 z" fill="#e8220a"/>
           <path d="M-2,20 h28 q4,0 4,-4" stroke="#c8a830" stroke-width="1.5" fill="none"/>
@@ -266,6 +348,40 @@
           <path d="M46,14 l-3,6 M56,14 l3,5" stroke="#8b5a2b" stroke-width="1.3"/>
           <circle cx="65" cy="8" r="1.3" fill="#e8220a"/>
         </g></g></g>
+
+        <!-- 1,550: snowy ground -->
+        <g id="bSnowGround" class="bonus"><path d="M-260,264 Q100,244 460,264 V270 H-260 Z" fill="#e8eef0"/></g>
+
+        <!-- 2,500 / 2,750: the forest (built in script) -->
+        <g id="bForestL" class="bonus"></g>
+        <g id="bForestR" class="bonus"></g>
+
+        <!-- 4,250: the old pine and its owl (built in script) -->
+        <g id="bOwl" class="bonus"></g>
+
+        <!-- 3,500: deer (built in script) -->
+        <g id="bDeer" class="bonus"></g>
+
+        <!-- 3,750: tent and campfire -->
+        <g id="bCamp" class="bonus">
+          <g transform="translate(-108,257)">
+            <polygon points="-19,0 0,-31 19,0" fill="#d9732a"/>
+            <polygon points="-5,0 0,-17 5,0" fill="#5a230c"/>
+            <polygon points="0,-31 -5,-23 0,-25 5,-23" fill="#f4f7f8"/>
+            <path d="M0,-31 v-6" stroke="#5c3317" stroke-width="1"/><polygon points="0,-37 7,-35 0,-33" fill="#e8220a"/>
+          </g>
+          <g transform="translate(-80,257)">
+            <circle cx="0" cy="-10" r="28" fill="url(#fireGlow)" class="twinkle" style="animation-duration:1.4s"/>
+            <rect x="-8" y="-3" width="16" height="3" rx="1.5" fill="#5c3317" transform="rotate(14)"/>
+            <rect x="-8" y="-3" width="16" height="3" rx="1.5" fill="#6b4120" transform="rotate(-14)"/>
+            <path class="flame" d="M0,-2 C-6,-8 -4,-15 0,-23 C4,-15 6,-8 0,-2Z" fill="#ff7a1a"/>
+            <path class="flame" style="animation-delay:-.2s" d="M0,-2 C-3,-6 -2,-10 0,-14 C2,-10 3,-6 0,-2Z" fill="#ffd25a"/>
+            <circle class="ember" cx="-2" cy="-14" r=".9" fill="#ffd25a"/>
+            <circle class="ember" cx="1" cy="-14" r=".8" fill="#ffd25a" style="animation-delay:-.8s"/>
+            <circle class="ember" cx="3" cy="-14" r=".9" fill="#ff9a3c" style="animation-delay:-1.6s"/>
+          </g>
+        </g>
+
         <g class="tree-core">
         <!-- Trunk -->
         <rect x="88" y="225" width="24" height="30" fill="#5c3317"/>
@@ -319,10 +435,13 @@
           <rect x="160" y="245" width="14" height="10" fill="#2d7a3a"/><rect x="165" y="245" width="4" height="10" fill="#c8a830"/>
         </g>
 
-        <!-- 1,600: fairy lights (built in script) -->
+        <!-- 1,700: fairy lights (built in script) -->
         <g id="bLights" class="bonus"></g>
 
-        <!-- 1,850: snowman -->
+        <!-- 4,750: the star ignites (built in script) -->
+        <g id="bBeacon" class="bonus"></g>
+
+        <!-- 1,900: snowman -->
         <g id="bSnowman" class="bonus">
           <circle cx="-40" cy="243" r="12" fill="#f4f7f8"/><circle cx="-40" cy="224" r="8.5" fill="#f4f7f8"/><circle cx="-40" cy="210" r="6.5" fill="#f4f7f8"/>
           <path d="M-48,222 L-58,214 M-32,222 L-22,216" stroke="#5c3317" stroke-width="1.6" stroke-linecap="round"/>
@@ -333,33 +452,37 @@
           <circle cx="-40" cy="222" r="1" fill="#111"/><circle cx="-40" cy="227" r="1" fill="#111"/><circle cx="-40" cy="240" r="1.2" fill="#111"/><circle cx="-40" cy="246" r="1.2" fill="#111"/>
         </g>
 
-        <!-- 2,000: the cottage — we make it home -->
+        <!-- 5,000: the cottage — we make it home -->
         <g id="bCottage" class="bonus">
-          <path d="M128,257 Q170,251 218,255 L224,260 Q172,263 128,261 Z" fill="#c9a96e" opacity=".5"/>
-          <polygon points="228,255 244,255 258,264 214,264" fill="#ffd966" opacity=".18"/>
-          <rect x="238" y="198" width="7" height="16" fill="#5a2a18"/>
-          <circle class="smoke" cx="241.5" cy="194" r="3" style="animation-delay:0s"/>
-          <circle class="smoke" cx="243" cy="194" r="3.5" style="animation-delay:1.5s"/>
-          <circle class="smoke" cx="240" cy="194" r="3" style="animation-delay:3s"/>
-          <rect x="196" y="222" width="56" height="33" fill="#7a4426"/>
-          <polygon points="190,223 224,197 258,223" fill="#8f2a1a"/>
-          <polygon points="190,223 224,197 258,223 252,223 224,203 196,223" fill="#eef2f3"/>
-          <circle cx="211" cy="238" r="24" fill="url(#winGlow)" class="twinkle" style="animation-duration:4s"/>
-          <rect x="204" y="232" width="14" height="12" fill="#ffd966"/>
-          <path d="M211,232 v12 M204,238 h14" stroke="#7a4426" stroke-width="1"/>
-          <rect x="230" y="235" width="12" height="20" fill="#4a2412"/><circle cx="239" cy="246" r="1" fill="#c8a830"/>
-          <circle cx="236" cy="231" r="4" fill="none" stroke="#2d7a3a" stroke-width="2"/><circle cx="236" cy="227" r="1.3" fill="#e8220a"/>
+          <path d="M128,257 Q180,251 252,256 L258,261 Q180,264 128,261 Z" fill="#c9a96e" opacity=".5"/>
+          <g transform="translate(19,0)">
+            <polygon points="228,255 244,255 258,264 214,264" fill="#ffd966" opacity=".18"/>
+            <rect x="238" y="198" width="7" height="16" fill="#5a2a18"/>
+            <circle class="smoke" cx="241.5" cy="194" r="3" style="animation-delay:0s"/>
+            <circle class="smoke" cx="243" cy="194" r="3.5" style="animation-delay:1.5s"/>
+            <circle class="smoke" cx="240" cy="194" r="3" style="animation-delay:3s"/>
+            <rect x="196" y="222" width="56" height="33" fill="#7a4426"/>
+            <polygon points="190,223 224,197 258,223" fill="#8f2a1a"/>
+            <polygon points="190,223 224,197 258,223 252,223 224,203 196,223" fill="#eef2f3"/>
+            <circle cx="211" cy="238" r="24" fill="url(#winGlow)" class="twinkle" style="animation-duration:4s"/>
+            <rect x="204" y="232" width="14" height="12" fill="#ffd966"/>
+            <path d="M211,232 v12 M204,238 h14" stroke="#7a4426" stroke-width="1"/>
+            <rect x="230" y="235" width="12" height="20" fill="#4a2412"/><circle cx="239" cy="246" r="1" fill="#c8a830"/>
+            <circle cx="236" cy="231" r="4" fill="none" stroke="#2d7a3a" stroke-width="2"/><circle cx="236" cy="227" r="1.3" fill="#e8220a"/>
+          </g>
         </g>
+        <g id="bConfetti" class="bonus"></g>
 
-        <!-- 1,500: snowfall + snowy ground (flakes built in script) -->
-        <g id="bSnow" class="bonus">
-          <ellipse cx="100" cy="263" rx="174" ry="9" fill="#e8eef0" opacity=".92"/>
-          <g id="snowFlakes"></g>
-        </g>
+        <!-- 1,550: snowfall (built in script, always in front) -->
+        <g id="bSnowFlakes" class="bonus"></g>
       </svg>
     </div>
     <p class="tree-note" id="treeNote">Decorations and lights fill up as we approach 1,300 miles</p>
     <div class="home-msg" id="homeMsg">We made it home</div>
+    <details class="unlock-list">
+      <summary id="unlockSummary">See all unlocks</summary>
+      <ol id="unlockList"></ol>
+    </details>
   </div>
 
   <div class="split">
@@ -472,70 +595,205 @@ async function loadEntries() {
   }
 }
 
+const STEPS_PER_MILE = 2000;
 function renderTotals(total) {
   const pct = Math.min(100, (total / MILE_TARGET) * 100);
   document.getElementById('totalMiles').textContent = total % 1 === 0 ? total : total.toFixed(1);
   document.getElementById('milesBar').style.width = pct + '%';
+  document.getElementById('totalSteps').textContent = '\u2248 ' + Math.round(total * STEPS_PER_MILE).toLocaleString('en-GB');
   renderTree(pct);
   renderBonus(total);
 }
 
 const UNLOCKS = [
-  { at: 1400, id: 'bPresents', name: 'presents under the tree' },
-  { at: 1500, id: 'bSnow',     name: 'snowfall' },
-  { at: 1600, id: 'bLights',   name: 'fairy lights on the tree' },
-  { at: 1700, id: 'bSleigh',   name: "Santa's sleigh" },
-  { at: 1850, id: 'bSnowman',  name: 'a snowman' },
-  { at: 2000, id: 'bCottage',  name: 'the cottage: we make it home' },
+  { at: 1400, ids: ['bPresents'],                 name: 'Presents under the tree' },
+  { at: 1550, ids: ['bSnowGround', 'bSnowFlakes'], name: 'Snowfall' },
+  { at: 1700, ids: ['bLights'],                   name: 'Fairy lights' },
+  { at: 1900, ids: ['bSnowman'],                  name: 'A snowman' },
+  { at: 2100, ids: ['bSleigh'],                   name: "Santa's sleigh" },
+  { at: 2300, ids: ['bSky'],                      name: 'Night sky, stars and a moon' },
+  { at: 2500, ids: ['bForestL'],                  name: 'The forest begins' },
+  { at: 2750, ids: ['bForestR'],                  name: 'The forest grows' },
+  { at: 3000, ids: ['bAurora'],                   name: 'Northern lights' },
+  { at: 3250, ids: ['bMountains'],                name: 'Distant mountains' },
+  { at: 3500, ids: ['bDeer'],                     name: 'Deer at the forest edge' },
+  { at: 3750, ids: ['bCamp'],                     name: 'A tent and campfire' },
+  { at: 4000, ids: ['bFireworks'],                name: 'Fireworks' },
+  { at: 4250, ids: ['bOwl'],                      name: 'The old pine and its owl' },
+  { at: 4500, ids: ['bLanterns'],                 name: 'Floating lanterns' },
+  { at: 4750, ids: ['bBeacon'],                   name: 'The star ignites' },
+  { at: 5000, ids: ['bCottage', 'bConfetti'],     name: 'The cottage: we make it home' },
 ];
+const fmtMiles = n => n.toLocaleString('en-GB');
 
 function renderBonus(total) {
-  UNLOCKS.forEach(u => document.getElementById(u.id).classList.toggle('on', total >= u.at));
+  UNLOCKS.forEach(u => u.ids.forEach(id => document.getElementById(id).classList.toggle('on', total >= u.at)));
+  const earned = UNLOCKS.filter(u => total >= u.at).length;
+  const next = UNLOCKS.find(u => total < u.at);
   const note = document.getElementById('treeNote');
-  const home = document.getElementById('homeMsg');
-  const of = document.getElementById('milesOf');
-  home.classList.toggle('on', total >= 2000);
-  of.textContent = total >= MILE_TARGET ? 'of 1,300 miles \u2014 target smashed!' : 'of 1,300 miles';
+  document.getElementById('homeMsg').classList.toggle('on', total >= 5000);
+  document.getElementById('milesOf').textContent = total >= MILE_TARGET ? 'of 1,300 miles — target smashed!' : 'of 1,300 miles';
   if (total < MILE_TARGET) {
     note.textContent = 'Decorations and lights fill up as we approach 1,300 miles';
-    return;
+  } else if (next) {
+    note.textContent = 'Target smashed! ' + earned + ' of ' + UNLOCKS.length + ' unlocks earned. Next at ' + fmtMiles(next.at) + ' miles: ' + next.name;
+  } else {
+    note.textContent = 'Every unlock earned. The team made it home.';
   }
-  const next = UNLOCKS.find(u => total < u.at);
-  note.textContent = next
-    ? 'Target smashed! Next unlock at ' + next.at.toLocaleString('en-GB') + ' miles: ' + next.name
-    : 'Every unlock earned. The team made it home.';
+  document.getElementById('unlockSummary').textContent = 'See all unlocks (' + earned + ' of ' + UNLOCKS.length + ')';
+  document.getElementById('unlockList').innerHTML = UNLOCKS.map(u => {
+    const done = total >= u.at, isNext = u === next;
+    const label = done || isNext ? u.name : 'Mystery unlock';
+    return '<li class="' + (done ? 'done' : isNext ? 'next' : '') + '"><span class="tick">' + (done ? '✓' : '·') + '</span><span>' + label + '</span><span class="mi">' + fmtMiles(u.at) + ' mi</span></li>';
+  }).join('');
 }
 
-function buildScene() {
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  // snowflakes
-  const fl = document.getElementById('snowFlakes');
-  for (let i = 0; i < 34; i++) {
-    const c = mk('circle', { class: 'flake', cx: (-80 + Math.random() * 360).toFixed(1), cy: 0, r: (1 + Math.random() * 1.4).toFixed(1) });
-    const dur = 7 + Math.random() * 8;
-    c.style.animationDuration = dur.toFixed(1) + 's';
-    c.style.animationDelay = '-' + (Math.random() * dur).toFixed(1) + 's';
-    c.style.setProperty('--y', (Math.random() * 255).toFixed(0) + 'px');
-    c.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
-    fl.appendChild(c);
+/* ---------- scene builders ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const rand = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const groundY = x => 254 + Math.pow((x - 100) / 360, 2) * 10;
+
+const PINE = [
+  ['#0f2a17', '#12321b', '#143a20'],
+  ['#14381c', '#17421f', '#1b4d25'],
+  ['#1a4a22', '#1f5929', '#256b31'],
+];
+function pine(parent, x, base, h, depth) {
+  const w = h * 0.42, c = PINE[depth], g = mk('g', {}, parent);
+  mk('rect', { x: x - w * 0.06, y: base - h * 0.1, width: w * 0.12, height: h * 0.1, fill: '#3d2514' }, g);
+  [[0.52, 0.06, 1.0, c[2]], [0.78, 0.30, 0.8, c[1]], [1.0, 0.62, 0.55, c[0]]].forEach(([a, b, hf, col]) => {
+    const ay = base - h * a, by = base - h * b, half = w * 0.5 * hf, cap = (by - ay) * 0.42;
+    mk('polygon', { points: x + ',' + ay + ' ' + (x + half) + ',' + by + ' ' + (x - half) + ',' + by, fill: col }, g);
+    mk('polygon', { points: x + ',' + ay + ' ' + (x + half * 0.42) + ',' + (ay + cap) + ' ' + (x - half * 0.42) + ',' + (ay + cap), fill: '#eef3f5', opacity: depth === 0 ? '.55' : '.9' }, g);
+  });
+}
+function buildForest(side) {
+  const L = side === 'L', g = document.getElementById(L ? 'bForestL' : 'bForestR'), r = rand(L ? 11 : 29);
+  const rows = [
+    [0, 16, L ? -258 : 166, L ? 34 : 456, 56, 84],
+    [1, 10, L ? -258 : 290, L ? -112 : 456, 80, 105],
+    [2, 7, L ? -258 : 286, L ? -116 : 456, 100, 128],
+  ];
+  const trees = [];
+  rows.forEach(([d, n, lo, hi, h0, h1]) => {
+    for (let i = 0; i < n; i++) {
+      const step = (hi - lo) / n;
+      trees.push({ d, x: lo + step * (i + 0.5) + (r() - 0.5) * step * 0.6, h: h0 + r() * (h1 - h0) });
+    }
+  });
+  trees.sort((a, b) => a.d - b.d).forEach(t => pine(g, t.x, groundY(t.x) + [-6, -3, 1][t.d], t.h, t.d));
+}
+function deerMarkup(x, s, stag) {
+  const body = stag ? '#7b5a3c' : '#8a6a4a';
+  return '<g transform="translate(' + x + ',' + (groundY(x) + 3) + ') scale(' + s + ')">' +
+    '<path d="M-9,-14 l-1,14 M-5,-14 l-.5,14 M5,-14 l.5,14 M9,-14 l1,14" stroke="#5c3f26" stroke-width="2" stroke-linecap="round"/>' +
+    '<ellipse cx="0" cy="-19" rx="12" ry="6" fill="' + body + '"/><polygon points="-12,-22 -16,-26 -13,-17" fill="#e9e1d2"/>' +
+    '<g class="nod"><polygon points="7,-21 11,-31 15,-29 12,-18" fill="' + body + '"/>' +
+    '<ellipse cx="17" cy="-30" rx="5" ry="3" fill="' + body + '" transform="rotate(25 17 -30)"/><circle cx="20" cy="-28.5" r="1" fill="#2a1a0e"/>' +
+    '<polygon points="12,-33 10,-38 15,-34" fill="' + body + '"/>' +
+    (stag ? '<path d="M14,-34 l-1,-9 l-4,-3 M13,-40 l4,-3 M16,-34 l2,-9 l4,-2" stroke="#3d2a18" stroke-width="1.2" fill="none" stroke-linecap="round"/>' : '') +
+    '</g></g>';
+}
+function buildOwlTree() {
+  const g = document.getElementById('bOwl'), x = -168, base = groundY(x) + 2, h = 150;
+  pine(g, x, base, h, 2);
+  const ox = x + h * 0.42 * 0.5 * 0.8 - 3, oy = base - h * 0.30 - 1;
+  mk('g', {}, g).innerHTML =
+    '<g transform="translate(' + ox + ',' + oy + ')">' +
+    '<ellipse cx="0" cy="-8" rx="5.5" ry="8" fill="#f0ece0"/><circle cx="0" cy="-16" r="5.2" fill="#f0ece0"/>' +
+    '<polygon points="-4.5,-19 -3.5,-23.5 -1.5,-20" fill="#d9d3c0"/><polygon points="4.5,-19 3.5,-23.5 1.5,-20" fill="#d9d3c0"/>' +
+    '<g class="blink"><circle cx="-2.4" cy="-16.5" r="2.2" fill="#ffd23a"/><circle cx="2.4" cy="-16.5" r="2.2" fill="#ffd23a"/><circle cx="-2.4" cy="-16.5" r="1" fill="#111"/><circle cx="2.4" cy="-16.5" r="1" fill="#111"/></g>' +
+    '<polygon points="-1,-14.5 1,-14.5 0,-12.5" fill="#e8761a"/>' +
+    '<path d="M-3,-8 q0,3 0,5 M0,-9 q0,3 0,5 M3,-8 q0,3 0,5" stroke="#cfc8b0" stroke-width=".8" fill="none"/></g>';
+}
+function buildSky() {
+  const r = rand(5), g = document.getElementById('starField');
+  for (let i = 0; i < 80; i++) {
+    const c = mk('circle', { cx: (-258 + r() * 716).toFixed(1), cy: (4 + r() * 160).toFixed(1), r: (0.4 + r() * 0.9).toFixed(2), fill: '#fff', class: 'twinkle' }, g);
+    c.style.animationDuration = (1.5 + r() * 3).toFixed(1) + 's';
+    c.style.animationDelay = '-' + (r() * 3).toFixed(1) + 's';
   }
-  // fairy lights: swags with bulbs placed along each curve
+}
+function buildFireworks() {
+  const g = document.getElementById('bFireworks');
+  [[-140, 80, '#ffd966', 0], [250, 62, '#ff6b6b', 1.2], [400, 105, '#7fd6ff', 2.4], [-10, 48, '#c9a0ff', 3.0]].forEach(([x, y, col, delay]) => {
+    const o = mk('g', { transform: 'translate(' + x + ',' + y + ')' }, g);
+    const b = mk('g', { class: 'burst' }, o);
+    b.style.animationDelay = delay + 's';
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      mk('line', { x1: (c * 7).toFixed(1), y1: (s * 7).toFixed(1), x2: (c * 22).toFixed(1), y2: (s * 22).toFixed(1), stroke: i % 2 ? '#fff' : col, 'stroke-width': 1.5, 'stroke-linecap': 'round' }, b);
+      mk('circle', { cx: (c * 29).toFixed(1), cy: (s * 29).toFixed(1), r: 1.3, fill: col }, b);
+    }
+  });
+}
+function buildLanterns() {
+  const r = rand(17), g = document.getElementById('bLanterns');
+  for (let i = 0; i < 11; i++) {
+    const x = -200 + r() * 620, dur = 18 + r() * 14;
+    const o = mk('g', { transform: 'translate(' + x.toFixed(0) + ',250)' }, g);
+    const l = mk('g', { class: 'lantern' }, o);
+    l.style.animationDuration = dur.toFixed(1) + 's';
+    l.style.animationDelay = '-' + (r() * dur).toFixed(1) + 's';
+    l.style.setProperty('--y', '-' + (40 + r() * 190).toFixed(0) + 'px');
+    mk('circle', { cx: 0, cy: 0, r: 9, fill: 'url(#fireGlow)' }, l);
+    mk('rect', { x: -3.2, y: -4.5, width: 6.4, height: 9, rx: 2, fill: '#ffb347' }, l);
+    mk('rect', { x: -3.2, y: -4.5, width: 6.4, height: 2, rx: 1, fill: '#ff8a1f' }, l);
+  }
+}
+function buildBeacon() {
+  const g = document.getElementById('bBeacon');
+  mk('circle', { cx: 100, cy: 16, r: 46, fill: 'url(#starGlow)', class: 'twinkle', style: 'animation-duration:3s' }, g);
+  const o = mk('g', { transform: 'translate(100,16)' }, g), rays = mk('g', { class: 'rays' }, o);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), long = i % 2 === 0;
+    mk('line', { x1: (c * 13).toFixed(1), y1: (s * 13).toFixed(1), x2: (c * (long ? 40 : 28)).toFixed(1), y2: (s * (long ? 40 : 28)).toFixed(1), stroke: '#ffe066', 'stroke-width': long ? 1.4 : 1, 'stroke-linecap': 'round', opacity: long ? .8 : .55 }, rays);
+  }
+  [[60, 40], [142, 44], [48, 96], [154, 100], [70, 12], [132, 10]].forEach(([x, y], i) => {
+    const c = mk('circle', { cx: x, cy: y, r: 1.6, fill: '#fff', class: 'twinkle' }, g);
+    c.style.animationDelay = '-' + (i * 0.4) + 's';
+  });
+}
+function buildConfetti() {
+  const r = rand(41), g = document.getElementById('bConfetti'), cols = ['#e8220a', '#ffd966', '#f4f4ef', '#2d7a3a', '#7fd6ff'];
+  for (let i = 0; i < 44; i++) {
+    const c = mk('rect', { class: 'confetti', x: (-250 + r() * 700).toFixed(0), y: 0, width: 3, height: 5, fill: cols[i % 5] }, g);
+    const dur = 6 + r() * 6;
+    c.style.animationDuration = dur.toFixed(1) + 's';
+    c.style.animationDelay = '-' + (r() * dur).toFixed(1) + 's';
+    c.style.setProperty('--y', (r() * 250).toFixed(0) + 'px');
+  }
+}
+function buildScene() {
+  // snowflakes
+  const fl = document.getElementById('bSnowFlakes'), r = rand(3);
+  for (let i = 0; i < 60; i++) {
+    const c = mk('circle', { class: 'flake', cx: (-258 + r() * 716).toFixed(1), cy: 0, r: (1 + r() * 1.4).toFixed(1) }, fl);
+    const dur = 7 + r() * 8;
+    c.style.animationDuration = dur.toFixed(1) + 's';
+    c.style.animationDelay = '-' + (r() * dur).toFixed(1) + 's';
+    c.style.setProperty('--y', (r() * 255).toFixed(0) + 'px');
+    c.style.opacity = (0.6 + r() * 0.4).toFixed(2);
+  }
+  // fairy lights
   const g = document.getElementById('bLights');
   const swags = [[74,84,100,98,126,84],[68,125,100,142,132,125],[62,168,100,188,138,168],[44,198,100,218,156,198]];
   const cols = ['#e8220a', '#ffe066', '#7fd6ff', '#7dd98a'];
   let n = 0;
   swags.forEach(([x0, y0, cx, cy, x1, y1]) => {
-    g.appendChild(mk('path', { d: `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`, stroke: '#14301a', 'stroke-width': 1, fill: 'none' }));
+    mk('path', { d: 'M' + x0 + ',' + y0 + ' Q' + cx + ',' + cy + ' ' + x1 + ',' + y1, stroke: '#14301a', 'stroke-width': 1, fill: 'none' }, g);
     for (let i = 0; i <= 4; i++) {
       const t = i / 4, u = 1 - t;
       const x = u*u*x0 + 2*u*t*cx + t*t*x1, y = u*u*y0 + 2*u*t*cy + t*t*y1;
-      const b = mk('circle', { class: 'bulb twinkle', cx: x.toFixed(1), cy: (y + 1).toFixed(1), r: 2.4, fill: cols[n % 4] });
+      const b = mk('circle', { class: 'bulb twinkle', cx: x.toFixed(1), cy: (y + 1).toFixed(1), r: 2.4, fill: cols[n % 4] }, g);
       b.style.animationDelay = (-(n * 0.37) % 1.9).toFixed(2) + 's';
-      g.appendChild(b);
       n++;
     }
   });
+  buildSky(); buildForest('L'); buildForest('R'); buildOwlTree();
+  document.getElementById('bDeer').innerHTML = deerMarkup(300, 1.15, true) + deerMarkup(330, 0.95, false);
+  buildFireworks(); buildLanterns(); buildBeacon(); buildConfetti();
 }
 buildScene();
 
