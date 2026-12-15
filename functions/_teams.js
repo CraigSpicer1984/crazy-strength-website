@@ -11,6 +11,9 @@ const NAMES = {
   'rosemary venus': 'Weightlifting',
   'karl dyderski': 'Weightlifting',
   'vicki sheps': 'Weightlifting',
+  'pip moody': 'Weightlifting',
+  'rachel grey': 'Weightlifting',
+  'rachel gray': 'Weightlifting',
 
   'debbie c': 'Powerlifting',
   'pauline hopkins': 'Powerlifting',
@@ -25,6 +28,8 @@ const NAMES = {
   'powerpuffs': 'Powerlifting',
   'kelly': 'Powerlifting',
   'natalie lovejoy': 'Powerlifting',
+  'cj farrow': 'Powerlifting',
+  'karen gooch': 'Powerlifting',
 
   'beccy mccoy': 'Ladies That Lift',
   'emma danby': 'Ladies That Lift',
