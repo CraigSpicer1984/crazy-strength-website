@@ -57,7 +57,12 @@ export function normName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+// Some people are assigned to a team by name no matter what they picked on the form.
+const FIXED = new Set(['B-Fit']);
+
 export function teamFor(entry) {
+  const byName = NAMES[normName(entry && entry.name)];
+  if (FIXED.has(byName)) return byName;
   if (entry && TEAMS.includes(entry.team)) return entry.team;
   return NAMES[normName(entry && entry.name)] || null;
 }

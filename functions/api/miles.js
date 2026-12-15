@@ -43,7 +43,7 @@ export async function onRequestPost(context) {
   try {
     const body = await context.request.json();
     const { name, activity, miles } = body;
-    const team = TEAMS.includes(body.team) ? body.team : teamForName(name);
+    const team = teamFor({ name, team: body.team });
 
     if (!name || !name.trim()) return json({ error: 'Name is required' }, 400);
     if (!miles || isNaN(miles) || Number(miles) <= 0) return json({ error: 'Miles must be a positive number' }, 400);
