@@ -187,8 +187,7 @@
   .teams{margin-top:48px;background:var(--surface);border:1px solid #2a2a2a;border-top:3px solid var(--accent);padding:32px}
   @media(max-width:500px){.teams{padding:24px}}
   .teams h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin-bottom:6px;letter-spacing:.03em}
-  .team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
   @media(max-width:460px){.team-grid{grid-template-columns:1fr}}
   .team-card{background:var(--surface2);border:1px solid #2a2a2a;padding:20px}
   .team-card.lead{border-color:var(--gold)}
@@ -529,6 +528,7 @@
             <option value="Weightlifting">Weightlifting</option>
             <option value="Ladies That Lift">Ladies That Lift</option>
             <option value="Coaching Team">Coaching Team</option>
+            <option value="B-Fit">B-Fit</option>
           </select>
           <p class="field-hint">Family and friends: pick the team you are walking for.</p>
         </div>
@@ -563,7 +563,7 @@
   <!-- TEAM LEADERBOARD -->
   <section class="teams" id="teams">
     <h2>Team Leaderboard</h2>
-    <p class="board-sub">Powerlifting, Weightlifting, Ladies That Lift and the Coaching Team. Every mile you log counts for your team.</p>
+    <p class="board-sub">Powerlifting, Weightlifting, Ladies That Lift, B-Fit and the Coaching Team. Every mile you log counts for your team.</p>
     <div id="teamBoard" class="team-grid">
       <div class="loading-msg">Loading teams…</div>
     </div>
@@ -859,7 +859,7 @@ function renderLeaderboard(entries) {
   `).join('');
 }
 
-const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team'];
+const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team', 'B-Fit'];
 let knownTeams = new Map();
 function normName(n) { return String(n || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
 
@@ -885,7 +885,7 @@ function renderTeams(entries, teams) {
   board.sort((a, b) => b.miles - a.miles || a.team.localeCompare(b.team));
   const max = Math.max(1, ...board.map(b => b.miles));
   const fmt = n => n % 1 === 0 ? n : n.toFixed(1);
-  const ord = ['1st', '2nd', '3rd', '4th'];
+  const ord = ['1st', '2nd', '3rd', '4th', '5th'];
   el.innerHTML = board.map((b, i) => {
     const lead = i === 0 && b.miles > 0;
     const people = b.people.size;

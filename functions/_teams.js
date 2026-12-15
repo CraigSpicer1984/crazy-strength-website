@@ -4,7 +4,7 @@
  * teams existed are matched by name here (case and spacing ignored).
  * Not a route: Cloudflare Pages ignores files starting with "_".
  */
-export const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team'];
+export const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team', 'B-Fit'];
 
 const NAMES = {
   'rosemay venus': 'Weightlifting',
@@ -36,6 +36,12 @@ const NAMES = {
   'roni vaughan': 'Ladies That Lift',
   'bettina sim': 'Ladies That Lift',
   'maureen batty': 'Ladies That Lift',
+
+  'ann parry': 'B-Fit',
+  'anne parry': 'B-Fit',
+  'emma stevens': 'B-Fit',
+  'samantha ward': 'B-Fit',
+  'sam ward': 'B-Fit',
 
   'louise jones': 'Coaching Team',
   'rae stanley': 'Coaching Team',
