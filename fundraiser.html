@@ -150,6 +150,28 @@
   .lb-miles span{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;color:var(--muted);margin-left:3px}
   .lb-row.top1 .lb-miles{color:var(--gold)}
 
+  /* TEAM LEADERBOARD */
+  .teams{margin-top:48px;background:var(--surface);border:1px solid #2a2a2a;border-top:3px solid var(--accent);padding:32px}
+  @media(max-width:500px){.teams{padding:24px}}
+  .teams h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin-bottom:6px;letter-spacing:.03em}
+  .team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:460px){.team-grid{grid-template-columns:1fr}}
+  .team-card{background:var(--surface2);border:1px solid #2a2a2a;padding:20px}
+  .team-card.lead{border-color:var(--gold)}
+  .team-rank{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .team-card.lead .team-rank{color:var(--gold)}
+  .team-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;line-height:1.1;margin:4px 0 8px}
+  .team-miles{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--green);line-height:1}
+  .team-card.lead .team-miles{color:var(--gold)}
+  .team-miles span{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;color:var(--muted);margin-left:4px}
+  .team-bar{height:6px;background:#262626;margin:12px 0 10px}
+  .team-bar div{height:100%;background:var(--green);transition:width .6s}
+  .team-card.lead .team-bar div{background:var(--gold)}
+  .team-detail{font-size:.8rem;color:var(--muted)}
+  .team-top{font-size:.8rem;color:var(--ink);margin-top:6px}
+  .field-hint{font-size:.75rem;color:var(--muted);margin-top:6px}
+
   /* FOOTER */
   footer{border-top:1px solid #1e1e1e;padding:40px 24px;text-align:center;color:var(--muted);font-size:.82rem}
   footer a{color:var(--muted);text-decoration:none}
@@ -375,6 +397,19 @@
           <input type="date" id="date" name="date" required>
         </div>
       </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="team">Your Team</label>
+          <select id="team" name="team" required>
+            <option value="" disabled selected>Pick your team</option>
+            <option value="Powerlifting">Powerlifting</option>
+            <option value="Weightlifting">Weightlifting</option>
+            <option value="Ladies That Lift">Ladies That Lift</option>
+            <option value="Coaching Team">Coaching Team</option>
+          </select>
+          <p class="field-hint">Family and friends: pick the team you are walking for.</p>
+        </div>
+      </div>
       <button type="submit" class="submit-btn" id="submitBtn">Add My Miles</button>
       <div class="form-msg" id="formMsg"></div>
     </form>
@@ -402,6 +437,16 @@
 
   </div><!-- /split -->
 
+  <!-- TEAM LEADERBOARD -->
+  <section class="teams" id="teams">
+    <h2>Team Leaderboard</h2>
+    <p class="board-sub">Powerlifting, Weightlifting, Ladies That Lift and the Coaching Team. Every mile you log counts for your team.</p>
+    <div id="teamBoard" class="team-grid">
+      <div class="loading-msg">Loading teams…</div>
+    </div>
+    <p class="field-hint" id="teamNote" style="display:none;margin-top:14px"></p>
+  </section>
+
 </div>
 
 <footer>
@@ -420,6 +465,8 @@ async function loadEntries() {
     renderTotals(data.totalMiles || 0);
     renderEntries(data.entries || []);
     renderLeaderboard(data.entries || []);
+    renderTeams(data.entries || [], data.teams || TEAMS);
+    knownTeams = new Map((data.entries || []).filter(e => e.team).map(e => [normName(e.name), e.team]));
   } catch {
     document.getElementById('entryList').innerHTML = '<div class="no-entries">Could not load entries. Try refreshing.</div>';
   }
@@ -554,6 +601,56 @@ function renderLeaderboard(entries) {
   `).join('');
 }
 
+const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team'];
+let knownTeams = new Map();
+function normName(n) { return String(n || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+
+function renderTeams(entries, teams) {
+  const el = document.getElementById('teamBoard');
+  const board = teams.map(t => ({ team: t, miles: 0, people: new Map() }));
+  const byTeam = new Map(board.map(b => [b.team, b]));
+  entries.forEach(e => {
+    const b = byTeam.get(e.team);
+    if (!b) return;
+    const m = Number(e.miles) || 0;
+    b.miles += m;
+    const key = normName(e.name);
+    const p = b.people.get(key) || { name: String(e.name).trim(), miles: 0 };
+    p.miles += m;
+    b.people.set(key, p);
+  });
+  board.forEach(b => { b.miles = Math.round(b.miles * 10) / 10; });
+  const loose = entries.filter(e => !byTeam.has(e.team)).reduce((n, e) => n + (Number(e.miles) || 0), 0);
+  const note = document.getElementById('teamNote');
+  note.style.display = loose > 0 ? 'block' : 'none';
+  note.textContent = loose > 0 ? `${Math.round(loose * 10) / 10} miles logged without a team still count towards the overall total.` : '';
+  board.sort((a, b) => b.miles - a.miles || a.team.localeCompare(b.team));
+  const max = Math.max(1, ...board.map(b => b.miles));
+  const fmt = n => n % 1 === 0 ? n : n.toFixed(1);
+  const ord = ['1st', '2nd', '3rd', '4th'];
+  el.innerHTML = board.map((b, i) => {
+    const lead = i === 0 && b.miles > 0;
+    const people = b.people.size;
+    const top = [...b.people.values()].sort((x, y) => y.miles - x.miles)[0];
+    return `
+    <div class="team-card${lead ? ' lead' : ''}">
+      <div class="team-rank">${ord[i] || (i + 1)}${lead ? ' · Leading' : ''}</div>
+      <div class="team-name">${esc(b.team)}</div>
+      <div class="team-miles">${fmt(b.miles)}<span>mi</span></div>
+      <div class="team-bar"><div style="width:${(b.miles / max) * 100}%"></div></div>
+      <div class="team-detail">${people} ${people === 1 ? 'person' : 'people'}${people ? ' · ' + fmt(Math.round(b.miles / people * 10) / 10) + ' mi each' : ''}</div>
+      ${top ? `<div class="team-top">Top: ${esc(top.name)}, ${fmt(Math.round(top.miles * 10) / 10)} mi</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// Pick the team for people already on the board when they type their name.
+document.getElementById('name').addEventListener('change', e => {
+  const t = knownTeams.get(normName(e.target.value));
+  const sel = document.getElementById('team');
+  if (t && !sel.value) sel.value = t;
+});
+
 function formatDate(d) {
   if (!d) return '';
   const [y, m, day] = d.split('-');
@@ -577,6 +674,7 @@ document.getElementById('milesForm').addEventListener('submit', async (e) => {
     activity: document.getElementById('activity').value,
     miles: parseFloat(document.getElementById('miles').value),
     date: document.getElementById('date').value,
+    team: document.getElementById('team').value,
   };
 
   try {

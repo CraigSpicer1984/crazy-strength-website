@@ -1,0 +1,56 @@
+/**
+ * Internal teams for the Walking Home for Christmas fundraiser.
+ * New entries carry the team picked on the form. Entries logged before
+ * teams existed are matched by name here (case and spacing ignored).
+ * Not a route: Cloudflare Pages ignores files starting with "_".
+ */
+export const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team'];
+
+const NAMES = {
+  'rosemay venus': 'Weightlifting',
+  'rosemary venus': 'Weightlifting',
+  'karl dyderski': 'Weightlifting',
+  'vicki sheps': 'Weightlifting',
+
+  'debbie c': 'Powerlifting',
+  'pauline hopkins': 'Powerlifting',
+  'dave sherwin': 'Powerlifting',
+  'david sherwin': 'Powerlifting',
+  'amanda dunning': 'Powerlifting',
+  'hannah sherwin': 'Powerlifting',
+  'james collette': 'Powerlifting',
+  'iris daunt-withers': 'Powerlifting',
+  'graeme deeley': 'Powerlifting',
+  'graeme deeley0': 'Powerlifting',
+  'powerpuffs': 'Powerlifting',
+  'kelly': 'Powerlifting',
+  'natalie lovejoy': 'Powerlifting',
+
+  'beccy mccoy': 'Ladies That Lift',
+  'emma danby': 'Ladies That Lift',
+  'roni vaughan': 'Ladies That Lift',
+  'bettina sim': 'Ladies That Lift',
+  'maureen batty': 'Ladies That Lift',
+
+  'louise jones': 'Coaching Team',
+  'rae stanley': 'Coaching Team',
+  'craig spicer': 'Coaching Team',
+  'pip fox': 'Coaching Team',
+  'lauren pitt': 'Coaching Team',
+  'dan ling': 'Coaching Team',
+  'dan': 'Coaching Team',
+  'sarah': 'Coaching Team',
+};
+
+export function normName(name) {
+  return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+export function teamFor(entry) {
+  if (entry && TEAMS.includes(entry.team)) return entry.team;
+  return NAMES[normName(entry && entry.name)] || null;
+}
+
+export function teamForName(name) {
+  return NAMES[normName(name)] || null;
+}

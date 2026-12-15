@@ -1,11 +1,13 @@
 /**
  * Cloudflare Pages Function: /api/miles
- * GET  - returns all entries + totals
+ * GET  - returns all entries (each with its team) + totals
  * POST - adds a new mileage entry
  * Requires KV binding: FUNDRAISER_KV
  * Bind in Cloudflare Pages → Settings → Functions → KV namespace bindings
  *   Variable name: FUNDRAISER_KV  →  Namespace: crazy-strength-fundraiser
  */
+
+import { TEAMS, teamFor, teamForName } from '../_teams.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -27,9 +29,11 @@ export async function onRequestOptions() {
 export async function onRequestGet(context) {
   try {
     const raw = await context.env.FUNDRAISER_KV.get('entries');
-    const entries = raw ? JSON.parse(raw) : [];
+    const stored = raw ? JSON.parse(raw) : [];
+    // Team is worked out on the way out, so older entries join a team without rewriting stored data.
+    const entries = stored.map(e => ({ ...e, team: teamFor(e) }));
     const totalMiles = entries.reduce((s, e) => s + e.miles, 0);
-    return json({ entries, totalMiles });
+    return json({ entries, totalMiles, teams: TEAMS });
   } catch (err) {
     return json({ error: 'Failed to load entries' }, 500);
   }
@@ -39,6 +43,7 @@ export async function onRequestPost(context) {
   try {
     const body = await context.request.json();
     const { name, activity, miles } = body;
+    const team = TEAMS.includes(body.team) ? body.team : teamForName(name);
 
     if (!name || !name.trim()) return json({ error: 'Name is required' }, 400);
     if (!miles || isNaN(miles) || Number(miles) <= 0) return json({ error: 'Miles must be a positive number' }, 400);
@@ -55,6 +60,7 @@ export async function onRequestPost(context) {
       miles: Math.round(Number(miles) * 10) / 10,
       date: entryDate,
     };
+    if (team) entry.team = team;
 
     entries.unshift(entry); // newest first
     await context.env.FUNDRAISER_KV.put('entries', JSON.stringify(entries));
