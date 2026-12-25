@@ -4,6 +4,9 @@
  * teams existed are matched by name here (case and spacing ignored).
  * Not a route: Cloudflare Pages ignores files starting with "_".
  */
+// Entries close at the end of 25 December 2026 (UK time is UTC in December).
+export const ENTRIES_CLOSE = Date.parse('2026-12-26T00:00:00Z');
+
 export const TEAMS = ['Powerlifting', 'Weightlifting', 'Ladies That Lift', 'Coaching Team', 'B-Fit'];
 
 const NAMES = {

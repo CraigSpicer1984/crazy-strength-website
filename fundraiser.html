@@ -108,6 +108,10 @@
   .target-steps{margin:14px 0 4px;font-size:.95rem;color:var(--muted)}
   .target-steps strong{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--ink);font-weight:400;margin-right:6px}
   .target-steps span{display:block;font-size:.78rem;margin-top:2px}
+  .close-note{display:none;background:#2a1a0a;border:1px solid var(--gold);color:var(--gold);padding:10px 14px;font-size:.88rem;font-weight:600;margin:0 0 16px}
+  .closed-box{background:var(--surface2);border-left:4px solid var(--gold);padding:18px 20px}
+  .closed-box strong{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;font-weight:400;color:var(--gold)}
+  .closed-box p{margin:6px 0 0;color:var(--muted)}
   .tree-note{color:var(--muted);font-size:.9rem;margin-top:14px}
   .home-msg{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.06em;color:var(--gold);margin-top:8px;display:none}
   .home-msg.on{display:block}
@@ -489,8 +493,13 @@
 
   <!-- SUBMISSION FORM -->
   <div class="form-section">
-    <h2>Log Your Miles</h2>
-    <p>Walking, running, cycling, rowing, skiing — it all counts. Add your contribution below.</p>
+    <h2 id="formTitle">Log Your Miles</h2>
+    <p id="formIntro">Walking, running, cycling, rowing, skiing — it all counts. Add your contribution below.</p>
+    <p class="close-note" id="closeNote">Entries close tonight at 23:59 (25 December).</p>
+    <div class="closed-box" id="closedBox" hidden>
+      <strong>Entries are now closed.</strong>
+      <p>Thank you to everyone who walked, ran, cycled and gave. The final miles, steps and leaderboards are all on this page, and you can still donate using the button above.</p>
+    </div>
     <form id="milesForm">
       <div class="form-row">
         <div class="field">
@@ -919,8 +928,24 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// Entries close at the end of 25 December 2026 (UK time is UTC in December).
+const ENTRIES_CLOSE = Date.parse('2026-12-26T00:00:00Z');
+function checkClosed() {
+  const closed = Date.now() >= ENTRIES_CLOSE;
+  document.getElementById('milesForm').style.display = closed ? 'none' : '';
+  document.getElementById('closedBox').hidden = !closed;
+  document.getElementById('formIntro').style.display = closed ? 'none' : '';
+  document.getElementById('formTitle').textContent = closed ? 'Entries Closed' : 'Log Your Miles';
+  // Show the "closing tonight" note on the final day only
+  document.getElementById('closeNote').style.display = !closed && ENTRIES_CLOSE - Date.now() < 24 * 3600 * 1000 ? 'block' : 'none';
+  return closed;
+}
+checkClosed();
+setInterval(checkClosed, 10000);
+
 document.getElementById('milesForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (checkClosed()) return;
   const btn = document.getElementById('submitBtn');
   const msg = document.getElementById('formMsg');
   btn.disabled = true;

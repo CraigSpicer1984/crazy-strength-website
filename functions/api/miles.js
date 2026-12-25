@@ -7,7 +7,7 @@
  *   Variable name: FUNDRAISER_KV  →  Namespace: crazy-strength-fundraiser
  */
 
-import { TEAMS, teamFor, teamForName } from '../_teams.js';
+import { TEAMS, teamFor, teamForName, ENTRIES_CLOSE } from '../_teams.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -40,6 +40,9 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequestPost(context) {
+  if (Date.now() >= ENTRIES_CLOSE) {
+    return json({ error: 'Entries are now closed. Thank you to everyone who walked.', closed: true }, 403);
+  }
   try {
     const body = await context.request.json();
     const { name, activity, miles } = body;
