@@ -303,6 +303,24 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
         <div class="event-badge open">Free<br>Entry</div>
       </div>
 
+      <!-- BWL Talent ID day, January 2027 -->
+      <div class="event-card reveal" data-until="2027-01-10T00:00:00Z">
+        <div>
+          <div class="event-tag">Talent ID &middot; Hosting</div>
+          <h3>British Weight Lifting Talent ID Day</h3>
+          <div class="event-meta">
+            <span><strong>Saturday 9 January 2027, time to be confirmed</strong></span>
+            <span>Crazy Strength, Amesbury &middot; British Weight Lifting</span>
+          </div>
+          <p class="event-desc">Ages 15 to 20, all sports welcome, no lifting experience needed. Power tests, movement screening and an introduction to the lifts. Applications close on 8 January. A parent or guardian must complete the form for anyone under 18.</p>
+          <div class="event-actions">
+            <a class="btn btn-primary" href="https://forms.cloud.microsoft/e/8ibkWaNpzB" target="_blank" rel="noopener">Register With BWL &rarr;</a>
+            <a class="btn btn-ghost" href="https://crazystrength.co.uk/cubs#talent-id">Full Details</a>
+          </div>
+        </div>
+        <div class="event-badge hosting">BWL<br>Official</div>
+      </div>
+
       <!-- BWL May 2027 -->
       <div class="event-card reveal">
         <div>
@@ -498,6 +516,9 @@ var ro=new IntersectionObserver(function(entries){
   entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+</script>
+<script>
+document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-until')))e.remove()});
 </script>
 </body>
 </html>

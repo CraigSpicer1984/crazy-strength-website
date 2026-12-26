@@ -732,6 +732,13 @@ h1, h2, h3, h4 {
 .faq details[open] summary::after{content:'\2013'}
 .faq p{color:rgba(244,244,239,.7);line-height:1.65;max-width:68ch;padding-bottom:1.25rem}
 .faq p a{color:var(--ink)}
+.hero-event { position: relative; z-index: 1; margin-top: 2rem; max-width: 420px; padding: 1.5rem; background: rgba(10,10,10,.88); border: 1px solid rgba(244,244,239,.18); border-top: 4px solid var(--accent); border-radius: var(--r); }
+.hero-event h2 { font-size: 2rem; line-height: 1; margin: .35rem 0 .75rem; }
+.hero-event p { font-size: .95rem; line-height: 1.55; color: rgba(244,244,239,.85); margin-bottom: 1rem; }
+.hero-event .hero-event-date { font-weight: 600; color: var(--ink); margin-bottom: 0; }
+.hero-event .hero-event-note { font-size: .85rem; margin: 1rem 0 0; }
+.hero-event-more { display: block; padding: .75rem 0 0; color: var(--ink); font-size: .9rem; }
+@media(min-width:1101px) { .hero:has(.hero-event) { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; } .hero:has(.hero-event) .hero-h1 { font-size: clamp(4.5rem, 8vw, 8.5rem); } .hero-event { flex: 0 0 360px; margin-top: 0; } }
 </style>
 </head>
 <body>
@@ -813,6 +820,8 @@ h1, h2, h3, h4 {
 <!-- Ticker -->
 <div class="ticker-wrap" role="marquee" aria-label="What's on">
   <div class="ticker-track">
+    <a href="https://crazystrength.co.uk/cubs#talent-id" class="tick-item" data-until="2027-01-09T00:00:00Z">BWL Talent ID Day · Sat 9 Jan · Ages 15 to 20</a>
+    <span class="tick-sep" data-until="2027-01-09T00:00:00Z">·</span>
     <a href="https://crazystrength.co.uk/open-day" class="tick-item">Open Day · Sat 23 Jan · 12:00 to 16:00 · Free Entry</a>
     <span class="tick-sep">·</span>
     <a href="https://crazystrength.co.uk/events.html" class="tick-item">BP SW Regional · Sat 29 May 2027</a>
@@ -820,6 +829,8 @@ h1, h2, h3, h4 {
     <a href="https://crazystrength.co.uk/events.html" class="tick-item">CS Novice · Sat 10 Jul 2027</a>
     <span class="tick-sep">·</span>
     <!-- duplicate for seamless loop -->
+    <a href="https://crazystrength.co.uk/cubs#talent-id" class="tick-item" data-until="2027-01-09T00:00:00Z">BWL Talent ID Day · Sat 9 Jan · Ages 15 to 20</a>
+    <span class="tick-sep" data-until="2027-01-09T00:00:00Z">·</span>
     <a href="https://crazystrength.co.uk/open-day" class="tick-item">Open Day · Sat 23 Jan · 12:00 to 16:00 · Free Entry</a>
     <span class="tick-sep">·</span>
     <a href="https://crazystrength.co.uk/events.html" class="tick-item">BP SW Regional · Sat 29 May 2027</a>
@@ -852,6 +863,14 @@ h1, h2, h3, h4 {
       <a class="btn btn-ghost" href="#programmes">See All Programmes</a>
     </div>
   </div>
+  <aside class="hero-event reveal" data-until="2027-01-09T00:00:00Z" aria-labelledby="tid-title">
+    <p class="hero-event-date">Saturday 9 January 2027</p>
+    <h2 id="tid-title">BRITISH WEIGHT LIFTING TALENT ID DAY</h2>
+    <p>Aged 15 to 20? Fast, strong or explosive in any sport? BWL are looking for future champions at Crazy Strength. No lifting experience needed.</p>
+    <a class="btn btn-primary" href="https://forms.cloud.microsoft/e/8ibkWaNpzB" target="_blank" rel="noopener">Register Now</a>
+    <a class="hero-event-more" href="https://crazystrength.co.uk/cubs#talent-id">What happens on the day</a>
+    <p class="hero-event-note">Applications close on 8 January.</p>
+  </aside>
 </section>
 
 <!-- January: twice a week memberships -->
@@ -1181,7 +1200,7 @@ h1, h2, h3, h4 {
     </div>
     <div class="visit-cell reveal reveal-d2">
       <h3>Get here</h3>
-      <p>Free parking on site. 10 minutes from Salisbury on the A303 corridor. <a href="https://maps.google.com/?q=Unit+13+Beacon+Centre+Solstice+Park+Amesbury+SP4+7SZ" target="_blank" rel="noopener">Get directions →</a></p>
+      <p>Free parking on site. 10 minutes from Salisbury on the A303 corridor. <a href="https://www.google.com/maps/search/Crazy+Strength+Unit+13+The+Beacon+Centre+Solar+Way+Amesbury+SP4+7SZ" target="_blank" rel="noopener">Get directions →</a></p>
     </div>
   </div>
   <div class="visit-cta reveal">
@@ -1294,6 +1313,9 @@ function closeMenu() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+<script>
+document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-until')))e.remove()});
 </script>
 </body>
 </html>
