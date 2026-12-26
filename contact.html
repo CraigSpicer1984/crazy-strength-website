@@ -364,7 +364,7 @@ details[open] summary{color:var(--red)}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;max-width:900px" class="reveal">
     <div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--wht);margin-bottom:.5rem">Send Us A Message</h2>
-      <p style="font-size:.88rem;color:var(--gry);margin-bottom:1.5rem">Fill in the form and it will open in your email app, ready to send.</p>
+      <p style="font-size:.88rem;color:var(--gry);margin-bottom:1.5rem">Fill in the form and we&rsquo;ll get back to you.</p>
       <form id="cform" novalidate>
         <div class="fgrow">
           <div class="fg"><label>First Name *</label><input type="text" id="cfn" required placeholder="Jane"></div>
@@ -386,8 +386,9 @@ details[open] summary{color:var(--red)}
         <div class="fg"><label>Message *</label><textarea id="cmsg" required placeholder="Tell us a bit about yourself and what you&rsquo;re looking for&hellip;"></textarea></div>
         <div id="ferr" class="ferr"></div>
         <button type="submit" class="fsbtn" id="fsbtn">Send Message &rarr;</button>
-        <div id="fok" class="fok">Your message is ready in your email app. Press send there and it comes to us. No email app? <a id="fwa" href="https://wa.me/447734824897" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Send it on WhatsApp instead</a>.</div>
+        <div id="ffail" class="ferr" role="alert">That did not send. <a id="fml" href="mailto:contact@crazystrength.co.uk" style="color:inherit;text-decoration:underline">Email it to us</a> or <a id="fwa" href="https://wa.me/447734824897" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">send it on WhatsApp</a>. Your message is filled in for you.</div>
       </form>
+      <div id="fok" class="fok" role="status">&#10003; Message sent. We&rsquo;ll get back to you.</div>
     </div>
     <div>
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--wht);margin-bottom:.5rem">Opening Hours</h2>
@@ -443,16 +444,28 @@ details[open] summary{color:var(--red)}
 </script>
 
 <script>
+var FPID='xeepjebr'; // Formspree form
 document.getElementById('cform').addEventListener('submit',function(e){
   e.preventDefault();
-  var v=function(id){return document.getElementById(id).value.trim()};
-  var err=document.getElementById('ferr'),ok=document.getElementById('fok');
-  err.style.display='none';ok.style.display='none';
+  var form=this,v=function(id){return document.getElementById(id).value.trim()};
+  var err=document.getElementById('ferr'),fail=document.getElementById('ffail'),btn=document.getElementById('fsbtn');
+  err.style.display='none';fail.style.display='none';
   if(!v('cfn')||!v('cem')||!v('csvc')||!v('cmsg')){err.textContent='Please fill in all required fields.';err.style.display='block';return;}
-  var body='Name: '+(v('cfn')+' '+v('cln')).trim()+'\nEmail: '+v('cem')+(v('cph')?'\nPhone: '+v('cph'):'')+'\nInterested in: '+v('csvc')+'\n\n'+v('cmsg');
-  document.getElementById('fwa').href='https://wa.me/447734824897?text='+encodeURIComponent(body);
-  ok.style.display='block';
-  window.location.href='mailto:contact@crazystrength.co.uk?subject='+encodeURIComponent('Website enquiry: '+v('csvc'))+'&body='+encodeURIComponent(body);
+  var name=(v('cfn')+' '+v('cln')).trim();
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch('https://formspree.io/f/'+FPID,{
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify({name:name,email:v('cem'),phone:v('cph'),service:v('csvc'),message:v('cmsg'),_subject:'New Enquiry - '+v('csvc')+' - Crazy Strength',_replyto:v('cem')})
+  }).then(function(r){
+    if(!r.ok)throw new Error('Formspree '+r.status);
+    form.style.display='none';document.getElementById('fok').style.display='block';
+  }).catch(function(){
+    var body='Name: '+name+'\nEmail: '+v('cem')+(v('cph')?'\nPhone: '+v('cph'):'')+'\nInterested in: '+v('csvc')+'\n\n'+v('cmsg');
+    document.getElementById('fml').href='mailto:contact@crazystrength.co.uk?subject='+encodeURIComponent('Website enquiry: '+v('csvc'))+'&body='+encodeURIComponent(body);
+    document.getElementById('fwa').href='https://wa.me/447734824897?text='+encodeURIComponent(body);
+    fail.style.display='block';btn.disabled=false;btn.innerHTML='Send Message &rarr;';
+  });
 });
 </script>
 <script>
