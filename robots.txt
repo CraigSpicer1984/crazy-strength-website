@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /small-group-pt.html
+Disallow: /mockup.html
 
 Sitemap: https://crazystrength.co.uk/sitemap.xml
