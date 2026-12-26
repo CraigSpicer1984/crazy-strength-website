@@ -322,6 +322,29 @@ h1, h2, h3, h4 {
   text-decoration: none;
 }
 .prog-card a:hover { text-decoration: underline; }
+.fac-card {
+  background: var(--surface);
+  padding: 2rem;
+  transition: opacity .2s, transform .2s;
+}
+.fac-card h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin-bottom: .5rem;
+}
+.fac-card p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.fac-card a {
+  font-size: .9rem;
+  font-weight: 500;
+  color: #f03018;
+  text-decoration: none;
+}
+.fac-card a:hover { text-decoration: underline; }
+.fac-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 
 /* ── Process ─────────────────────────────────────────────────── */
 .process { padding: var(--gap) var(--gutter); }
@@ -697,6 +720,9 @@ h1, h2, h3, h4 {
   .process-step-img img { transition: none; }
   html { scroll-behavior: auto; }
 }
+.nav-links{gap:1.05rem}
+.nav-links>li>a{font-size:.86rem;white-space:nowrap}
+@media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
 </style>
 </head>
 <body>
@@ -708,23 +734,36 @@ h1, h2, h3, h4 {
   </a>
   <ul class="nav-links" role="list">
     <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
-    <li><a href="https://crazystrength.co.uk/education.html">Education</a></li>
     <li class="nav-drop">
-      <a href="index.html#programmes">Train</a>
+      <a href="https://crazystrength.co.uk/#programmes">Train</a>
       <div class="nav-dropmenu">
-        <a href="https://crazystrength.co.uk/powerlifting.html">Powerlifting</a>
-        <a href="https://crazystrength.co.uk/weightlifting.html">Olympic Weightlifting</a>
-        <a href="https://crazystrength.co.uk/ladies-that-lift.html">Ladies That Lift</a>
-        <a href="https://crazystrength.co.uk/legends-that-lift.html">Legends That Lift</a>
-        <a href="https://crazystrength.co.uk/cubs.html">Cubs</a>
-        <a href="https://crazystrength.co.uk/open-gym.html">Open Gym</a>
+        <a href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
+        <a href="https://crazystrength.co.uk/weightlifting">Olympic Weightlifting</a>
+        <a href="https://crazystrength.co.uk/ladies-that-lift">Ladies That Lift</a>
+        <a href="https://crazystrength.co.uk/legends-that-lift">Legends That Lift</a>
+        <a href="https://crazystrength.co.uk/cubs">Cubs</a>
+        <a href="https://crazystrength.co.uk/open-gym">Open Gym</a>
+        <a href="https://crazystrength.co.uk/class-packs">Class Packs</a>
+        <a href="https://crazystrength.co.uk/small-group-pt-info">Small Group PT</a>
+        <a href="https://crazystrength.co.uk/semi-remote-coaching">Semi-Remote Coaching</a>
+        <a href="https://crazystrength.co.uk/personal-trainers">Personal Training</a>
       </div>
     </li>
-    <li><a href="https://crazystrength.co.uk/events.html">Events</a></li>
-    <li><a href="https://crazystrength.co.uk/fundraiser.html">Fundraiser</a></li>
+    <li><a href="https://crazystrength.co.uk/the-den">The Den</a></li>
+    <li><a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a></li>
+    <li><a href="https://crazystrength.co.uk/timetable">Timetable</a></li>
+    <li class="nav-drop">
+      <a href="https://crazystrength.co.uk/events">Events</a>
+      <div class="nav-dropmenu">
+        <a href="https://crazystrength.co.uk/events">Events and Competitions</a>
+        <a href="https://crazystrength.co.uk/fundraiser">Fundraiser</a>
+      </div>
+    </li>
+    <li><a href="https://crazystrength.co.uk/meet-the-team">Team</a></li>
+    <li><a href="https://crazystrength.co.uk/education">Education</a></li>
     <li><a href="https://crazystrength.co.uk/blog">Blog</a></li>
-    <li><a href="https://crazystrength.co.uk/shop.html">Shop</a></li>
-    <!-- nav links styled without text-transform; micro-label addressed above -->
+    <li><a href="https://crazystrength.co.uk/shop">Shop</a></li>
+    <li><a href="https://crazystrength.co.uk/contact">Contact</a></li>
   </ul>
   <a class="nav-cta" href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new">Book a Free Taster</a>
   <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" id="menuBtn">☰</button>
@@ -744,12 +783,21 @@ h1, h2, h3, h4 {
       <a href="https://crazystrength.co.uk/legends-that-lift.html">Legends That Lift</a>
       <a href="https://crazystrength.co.uk/cubs.html">Cubs</a>
       <a href="https://crazystrength.co.uk/open-gym.html">Open Gym</a>
+      <a href="https://crazystrength.co.uk/class-packs">Class Packs</a>
+      <a href="https://crazystrength.co.uk/small-group-pt-info">Small Group PT</a>
+      <a href="https://crazystrength.co.uk/semi-remote-coaching">Semi-Remote Coaching</a>
+      <a href="https://crazystrength.co.uk/personal-trainers">Personal Training</a>
     </div>
   </details>
+  <a href="https://crazystrength.co.uk/the-den">The Den</a>
+  <a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a>
+  <a href="https://crazystrength.co.uk/timetable">Timetable</a>
   <a href="https://crazystrength.co.uk/events.html">Events</a>
+  <a href="https://crazystrength.co.uk/meet-the-team">Team</a>
   <a href="https://crazystrength.co.uk/fundraiser.html">Fundraiser</a>
   <a href="https://crazystrength.co.uk/blog">Blog</a>
   <a href="https://crazystrength.co.uk/shop.html">Shop</a>
+  <a href="https://crazystrength.co.uk/contact">Contact</a>
   <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent)">Book a Free Taster →</a>
 </nav>
 
@@ -935,6 +983,24 @@ h1, h2, h3, h4 {
   </div>
 </section>
 
+<!-- Facilities -->
+<section class="finder" style="padding-top:0" id="facilities" aria-labelledby="fac-title">
+  <h2 class="finder-title reveal" id="fac-title">MORE UNDER THE SAME ROOF</h2>
+  <p class="finder-sub reveal reveal-d1">Classes in The Den. Sports massage in the Recovery Hub. Both on site in Amesbury.</p>
+  <div class="prog-grid fac-grid">
+    <article class="fac-card reveal">
+      <h3>THE DEN</h3>
+      <p>Calisthenics with Lauren, yoga with Daria, Pilates with Sarah and B-Fit group fitness with Allie. Classes Monday to Saturday.</p>
+      <a href="https://crazystrength.co.uk/the-den">See The Den timetable →</a>
+    </article>
+    <article class="fac-card reveal reveal-d1">
+      <h3>THE RECOVERY HUB</h3>
+      <p>Sports massage, soft tissue therapy and injury rehabilitation with Pip Fox of Fox Recovery. Start with a free 15-minute chat.</p>
+      <a href="https://crazystrength.co.uk/recovery-hub">See treatments and book →</a>
+    </article>
+  </div>
+</section>
+
 <!-- Process / The ritual -->
 <section class="process section-dark" aria-labelledby="process-title">
   <h2 class="process-title reveal" id="process-title">HOW IT WORKS</h2>
@@ -1021,7 +1087,7 @@ h1, h2, h3, h4 {
 <section class="story section-dark" aria-labelledby="story-title">
   <div class="story-text">
     <h2 class="reveal" id="story-title">BUILT FROM THE BARBELL UP</h2>
-    <p class="reveal reveal-d1">Crazy Strength was established by Craig Spicer — 30 years in strength sport, a decade as Head Coach for British Army Weightlifting and Army Powerlifting, and the person who built this place on one conviction: everyone has more in them than they think.</p>
+    <p class="reveal reveal-d1">Crazy Strength was established by Craig Spicer — in strength sport since the age of 15, a decade as Head Coach for British Army Weightlifting and Army Powerlifting, and the person who built this place on one conviction: everyone has more in them than they think.</p>
     <p class="reveal reveal-d2">That is what #BeAGoodHuman means here. It is not a tagline. It is how we coach, how we run the facility, and the standard we hold ourselves to every day.</p>
     <div class="reveal reveal-d3">
       <a class="btn btn-ghost" href="https://crazystrength.co.uk/meet-the-team">Meet the team</a>
@@ -1132,6 +1198,8 @@ h1, h2, h3, h4 {
       <h4>Crazy Strength</h4>
       <ul>
         <li><a href="https://crazystrength.co.uk/meet-the-team">The Team</a></li>
+        <li><a href="https://crazystrength.co.uk/the-den">The Den</a></li>
+        <li><a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a></li>
         <li><a href="https://crazystrength.co.uk/shop.html">Shop</a></li>
         <li><a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new">Free Taster Session</a></li>
         <li><a href="https://wa.me/447734824897" target="_blank" rel="noopener">WhatsApp</a></li>

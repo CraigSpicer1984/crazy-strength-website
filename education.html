@@ -58,9 +58,9 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
   min-width:220px;z-index:200;padding-top:8px;padding-bottom:.5rem;border-radius:2px;
   list-style:none}
 .nav-drop:hover .nav-dropmenu{display:block}
-.nav-dropmenu li a{display:block;padding:.6rem 1.2rem;font-size:.82rem;
+.nav-dropmenu a{display:block;padding:.6rem 1.2rem;font-size:.82rem;
   color:rgba(244,244,239,.7);text-decoration:none;transition:all .12s;white-space:nowrap}
-.nav-dropmenu li a:hover{color:var(--ink);background:var(--surface2)}
+.nav-dropmenu a:hover{color:var(--ink);background:var(--surface2)}
 .nav-cta{display:inline-flex;align-items:center;padding:.5rem 1.2rem;
   background:var(--accent);color:#fff;font-family:var(--font-display);
   font-size:.95rem;letter-spacing:.06em;text-decoration:none;border-radius:2px;
@@ -197,6 +197,9 @@ section{padding:var(--gap) var(--gutter)}
 
 /* Divider */
 .divider{border:none;border-top:1px solid rgba(244,244,239,.07)}
+.nav-links{gap:1.05rem}
+.nav-links>li>a{font-size:.86rem;white-space:nowrap}
+@media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
 </style>
 </head>
 <body>
@@ -205,22 +208,36 @@ section{padding:var(--gap) var(--gutter)}
   <a class="nav-logo" href="https://crazystrength.co.uk">CRAZY<span>STRENGTH</span></a>
   <ul class="nav-links" role="list">
     <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
-    <li><a href="education.html" class="active">Education</a></li>
     <li class="nav-drop">
-      <a href="index.html#programmes">Train</a>
-      <ul class="nav-dropmenu">
-        <li><a href="powerlifting.html">Powerlifting</a></li>
-        <li><a href="weightlifting.html">Weightlifting</a></li>
-        <li><a href="ladies-that-lift.html">Ladies That Lift</a></li>
-        <li><a href="legends-that-lift.html">Legends That Lift</a></li>
-        <li><a href="cubs.html">Cubs</a></li>
-        <li><a href="open-gym.html">Open Gym</a></li>
-      </ul>
+      <a href="https://crazystrength.co.uk/#programmes">Train</a>
+      <div class="nav-dropmenu">
+        <a href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
+        <a href="https://crazystrength.co.uk/weightlifting">Olympic Weightlifting</a>
+        <a href="https://crazystrength.co.uk/ladies-that-lift">Ladies That Lift</a>
+        <a href="https://crazystrength.co.uk/legends-that-lift">Legends That Lift</a>
+        <a href="https://crazystrength.co.uk/cubs">Cubs</a>
+        <a href="https://crazystrength.co.uk/open-gym">Open Gym</a>
+        <a href="https://crazystrength.co.uk/class-packs">Class Packs</a>
+        <a href="https://crazystrength.co.uk/small-group-pt-info">Small Group PT</a>
+        <a href="https://crazystrength.co.uk/semi-remote-coaching">Semi-Remote Coaching</a>
+        <a href="https://crazystrength.co.uk/personal-trainers">Personal Training</a>
+      </div>
     </li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="fundraiser.html">Fundraiser</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="shop.html">Shop</a></li>
+    <li><a href="https://crazystrength.co.uk/the-den">The Den</a></li>
+    <li><a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a></li>
+    <li><a href="https://crazystrength.co.uk/timetable">Timetable</a></li>
+    <li class="nav-drop">
+      <a href="https://crazystrength.co.uk/events">Events</a>
+      <div class="nav-dropmenu">
+        <a href="https://crazystrength.co.uk/events">Events and Competitions</a>
+        <a href="https://crazystrength.co.uk/fundraiser">Fundraiser</a>
+      </div>
+    </li>
+    <li><a href="https://crazystrength.co.uk/meet-the-team">Team</a></li>
+    <li><a href="https://crazystrength.co.uk/education" class="active">Education</a></li>
+    <li><a href="https://crazystrength.co.uk/blog">Blog</a></li>
+    <li><a href="https://crazystrength.co.uk/shop">Shop</a></li>
+    <li><a href="https://crazystrength.co.uk/contact">Contact</a></li>
   </ul>
   <a class="nav-cta" href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new">Book a Free Taster</a>
   <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" id="menuBtn">&#9776;</button>
@@ -236,10 +253,19 @@ section{padding:var(--gap) var(--gutter)}
   <a href="legends-that-lift.html">Legends That Lift</a>
   <a href="cubs.html">Cubs</a>
   <a href="open-gym.html">Open Gym</a>
+  <a href="https://crazystrength.co.uk/class-packs">Class Packs</a>
+  <a href="https://crazystrength.co.uk/small-group-pt-info">Small Group PT</a>
+  <a href="https://crazystrength.co.uk/semi-remote-coaching">Semi-Remote Coaching</a>
+  <a href="https://crazystrength.co.uk/personal-trainers">Personal Training</a>
+  <a href="https://crazystrength.co.uk/the-den">The Den</a>
+  <a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a>
+  <a href="https://crazystrength.co.uk/timetable">Timetable</a>
   <a href="events.html">Events</a>
+  <a href="https://crazystrength.co.uk/meet-the-team">Team</a>
   <a href="fundraiser.html">Fundraiser</a>
   <a href="blog.html">Blog</a>
   <a href="shop.html">Shop</a>
+  <a href="https://crazystrength.co.uk/contact">Contact</a>
   <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent)">Book a Free Taster &#8594;</a>
 </nav>
 
@@ -453,6 +479,8 @@ section{padding:var(--gap) var(--gutter)}
     <div class="footer-col">
       <h4>Crazy Strength</h4>
       <ul>
+        <li><a href="https://crazystrength.co.uk/the-den">The Den</a></li>
+        <li><a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a></li>
         <li><a href="shop.html">Shop</a></li>
         <li><a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new">Free Taster Session</a></li>
         <li><a href="https://wa.me/447734824897" target="_blank" rel="noopener">WhatsApp</a></li>
