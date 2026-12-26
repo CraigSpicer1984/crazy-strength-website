@@ -225,6 +225,14 @@ h1, h2, h3, h4 {
 .section + .section { padding-top: 0; }
 .section-alt { background: var(--surface); }
 .section-dark { background: var(--ground); }
+.jan-launch {
+  background: #c81d08; color: #fff;
+  padding: 2rem var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+}
+.jan-launch h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; margin-bottom: .5rem; }
+.jan-launch p { color: #fff; }
+.jan-launch-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 .section-label {
   font-size: .75rem;
@@ -787,6 +795,18 @@ h1, h2, h3, h4 {
   </div>
 </section>
 
+<!-- January: twice a week memberships -->
+<section class="jan-launch" aria-labelledby="jan-title">
+  <div>
+    <h2 id="jan-title">NEW: TWICE A WEEK. £70 A MONTH.</h2>
+    <p>Powerlifting or weightlifting, two coached sessions a week. Your first session is free.</p>
+  </div>
+  <div class="jan-launch-actions">
+    <a class="btn btn-white" href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
+    <a class="btn btn-white" href="https://crazystrength.co.uk/weightlifting">Weightlifting</a>
+  </div>
+</section>
+
 <!-- Numbers -->
 <dl class="numbers" aria-label="Crazy Strength by the numbers">
   <div class="number-item reveal">
@@ -827,7 +847,7 @@ h1, h2, h3, h4 {
       <p>Squat, bench press and deadlift with qualified coaching. Structured programme from your first session. No experience needed.</p>
       <dl class="prog-card-meta">
         <div><dt>Who it's for</dt><dd><strong>Complete beginners</strong></dd></div>
-        <div><dt>Price</dt><dd><strong>From £60/mo</strong></dd></div>
+        <div><dt>Price</dt><dd><strong>From £70/mo</strong></dd></div>
         <div><dt>Includes</dt><dd>Coached sessions + programme</dd></div>
       </dl>
       <a href="https://crazystrength.co.uk/powerlifting">Find out more →</a>
@@ -838,7 +858,7 @@ h1, h2, h3, h4 {
       <p>Learn the snatch and clean &amp; jerk from scratch. Technical, precise and genuinely satisfying to do well.</p>
       <dl class="prog-card-meta">
         <div><dt>Who it's for</dt><dd><strong>Complete beginners</strong></dd></div>
-        <div><dt>Price</dt><dd><strong>From £60/mo</strong></dd></div>
+        <div><dt>Price</dt><dd><strong>From £70/mo</strong></dd></div>
         <div><dt>Includes</dt><dd>Coached sessions + programme</dd></div>
       </dl>
       <a href="https://crazystrength.co.uk/weightlifting">Find out more →</a>
