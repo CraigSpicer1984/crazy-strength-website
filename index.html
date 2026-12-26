@@ -723,6 +723,15 @@ h1, h2, h3, h4 {
 .nav-links{gap:1.05rem}
 .nav-links>li>a{font-size:.86rem;white-space:nowrap}
 @media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
+.faq{max-width:860px;margin-top:2rem}
+.faq details{border-top:1px solid rgba(244,244,239,.12)}
+.faq details:last-child{border-bottom:1px solid rgba(244,244,239,.12)}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem 0;min-height:44px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:'\2013'}
+.faq p{color:rgba(244,244,239,.7);line-height:1.65;max-width:68ch;padding-bottom:1.25rem}
+.faq p a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -865,7 +874,7 @@ h1, h2, h3, h4 {
   </div>
   <div class="number-item reveal reveal-d1">
     <dt>5.0</dt>
-    <dd>Google rating from 96 verified reviews</dd>
+    <dd>Google rating from 42 reviews</dd>
   </div>
   <div class="number-item reveal reveal-d2">
     <dt>8+</dt>
@@ -1081,6 +1090,7 @@ h1, h2, h3, h4 {
     <strong>Christine Spicer</strong>
     Ladies That Lift member
   </p>
+  <p style="margin-top:1.5rem"><a href="https://share.google/ct6zhjiv6HFyt4NAn" target="_blank" rel="noopener" style="color:var(--ink)">Read our Google reviews &rarr;</a></p>
 </section>
 
 <!-- Story -->
@@ -1127,6 +1137,18 @@ h1, h2, h3, h4 {
       loading="lazy"
       onerror="this.parentElement.style.background='var(--surface2)'"
     >
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="finder" id="faqs" aria-labelledby="faq-title">
+  <h2 class="finder-title reveal" id="faq-title">QUESTIONS WE GET ASKED</h2>
+  <div class="faq">
+    <details><summary>Do I need experience to join?</summary><p>No. Most members started as complete beginners. Every coached session has qualified coaching from day one.</p></details>
+    <details><summary>Can I book a free taster session?</summary><p>Yes. Free tasters are available for Powerlifting, Weightlifting, Ladies That Lift, Legends That Lift and Cubs Stage 1. Book from the <a href="#programmes">programme pages</a>, or get in touch and we will sort it.</p></details>
+    <details><summary>What age can my child start?</summary><p>From age 8, through <a href="https://crazystrength.co.uk/cubs">Cubs</a>. Stage 1 is about movement. Stages 2 and 3 build on it as they develop.</p></details>
+    <details><summary>Is there parking?</summary><p>Yes. Four dedicated spaces outside Unit 13, plus Beacon Centre overflow. Street parking on Solar Way is a short walk. After 17:00 on weekdays and all weekend you can also use the spaces at Units 9, 10 and 12 (Gavin Jones).</p></details>
+    <details><summary>What&rsquo;s in the Recovery Hub and The Den?</summary><p>The <a href="https://crazystrength.co.uk/recovery-hub">Recovery Hub</a> is Fox Recovery: sports massage from £30, and a free 15-minute chat. <a href="https://crazystrength.co.uk/the-den">The Den</a> runs calisthenics, yoga, Pilates and B-Fit group fitness.</p></details>
   </div>
 </section>
 

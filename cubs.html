@@ -127,6 +127,15 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 .nav-links{gap:1.05rem}
 .nav-links>li>a{font-size:.86rem;white-space:nowrap}
 @media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
+.faq{max-width:860px;margin-top:2rem}
+.faq details{border-top:1px solid rgba(244,244,239,.12)}
+.faq details:last-child{border-bottom:1px solid rgba(244,244,239,.12)}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem 0;min-height:44px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:'\2013'}
+.faq p{color:rgba(244,244,239,.7);line-height:1.65;max-width:68ch;padding-bottom:1.25rem}
+.faq p a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -339,7 +348,16 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
   </div>
   <p style="margin-top:1.5rem;color:var(--muted);font-size:.88rem">Stage 1 is once or twice a week (Mon / Wed / Fri). Stage 2 is once or twice a week (Tue / Thu + Saturday option). Stage 3 is twice or three times a week (Mon / Wed / Fri + Saturday). Message us on WhatsApp to confirm availability and the right stage for your child.</p>
 </section>
-<section class="section section-alt reveal">
+<section class="section reveal" style="padding-top:var(--gap)">
+  <h2 class="sh">What Parents Need to Know</h2>
+  <div class="team-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+    <div class="team-card"><h3 class="team-name">Safe, Qualified Coaching</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65">Every Cubs coach is DBS checked and qualified. Safeguarding is built into everything we do.</p></div>
+    <div class="team-card"><h3 class="team-name">National Results</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65">Our youth squad has won five gold medals, two silvers and a bronze at the England Age Group Weightlifting Championships.</p></div>
+    <div class="team-card"><h3 class="team-name">Raise the Bar</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65">We deliver free six-week taster programmes to local schools, including Durrington Juniors and Stonehenge School.</p></div>
+    <div class="team-card"><h3 class="team-name">More Than Sport</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65">Confidence, discipline and friendships. What they learn here goes well beyond the gym floor.</p></div>
+  </div>
+</section>
+<section class="section section-alt reveal" style="padding-top:var(--gap)">
   <h2 class="sh">Membership Pricing</h2>
   <p style="color:var(--muted);margin-bottom:1.5rem">All Cubs memberships include fully coached group sessions in a safe, structured environment.</p>
   <div class="price-grid">
@@ -381,6 +399,30 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
       <a class="btn btn-ghost" href="https://wa.me/447734824897" target="_blank" style="font-size:.85rem;padding:.7rem 1.5rem">Enquire via WhatsApp</a>
     </div>
   </div>
+  <h3 class="sh-sm" style="margin-top:3rem">Premium Options, All Stages</h3>
+  <div class="price-grid" style="max-width:700px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <div class="price-card">
+      <div class="price-name">Club Bespoke</div>
+      <div class="price-amount">£150</div>
+      <div class="price-period">/mo</div>
+      <ul class="price-features">
+        <li>Programme written for your child</li>
+        <li>Built around their goals, ability and sport</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://wa.me/447734824897" target="_blank" rel="noopener" style="font-size:.85rem;padding:.7rem 1.5rem">Enquire via WhatsApp</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Head Coach Programme</div>
+      <div class="price-amount">£200</div>
+      <div class="price-period">/mo</div>
+      <ul class="price-features">
+        <li>Coached directly by Craig Spicer</li>
+        <li>Bespoke programming</li>
+        <li>Personal head coach oversight</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://wa.me/447734824897" target="_blank" rel="noopener" style="font-size:.85rem;padding:.7rem 1.5rem">Enquire via WhatsApp</a>
+    </div>
+  </div>
 </section>
 <section class="quote-block">
   <div class="quote-block-inner">
@@ -417,6 +459,17 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
         <a class="btn btn-primary" href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new?class_type=3857">Book Free Session</a>
       </div>
     </div>
+  </div>
+</section>
+<section class="section section-alt reveal" style="padding-top:var(--gap)">
+  <h2 class="sh">Parents&rsquo; Questions</h2>
+  <div class="faq">
+    <details><summary>Does my child need sporting experience?</summary><p>No. Cubs develops movement skills from the beginning. Children at very different stages train together in groups that suit their age and ability.</p></details>
+    <details><summary>Is weightlifting suitable for children?</summary><p>Yes, when it is properly coached and age-appropriate. British Weightlifting recognises youth development as a positive pathway. The early stages are all about movement quality, with no heavy loading.</p></details>
+    <details><summary>How are sessions adapted?</summary><p>By stage, not age alone. Coaches assess each child individually, and they progress on what they can do, not how old they are.</p></details>
+    <details><summary>What happens at the first session?</summary><p>The coach welcomes your child, explains the session and looks at how they move. Parents are welcome to watch. No experience or equipment needed.</p></details>
+    <details><summary>What safeguarding is in place?</summary><p>All coaches working with young people hold current DBS clearance. The programme follows British Weightlifting and British Powerlifting safeguarding guidelines.</p></details>
+    <details><summary>Can my child compete?</summary><p>Yes, when they are ready. Athletes who show good technique and consistency can be considered for youth competitions. It is never the starting point.</p></details>
   </div>
 </section>
 <div class="newsletter">
