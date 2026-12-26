@@ -117,6 +117,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 <nav class="nav" aria-label="Main navigation">
   <a class="nav-logo" href="https://crazystrength.co.uk">CRAZY<span>STRENGTH</span></a>
   <ul class="nav-links" role="list">
+    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
     <li><a href="https://crazystrength.co.uk/education.html">Education</a></li>
     <li class="nav-drop">
       <a href="https://crazystrength.co.uk/index.html#programmes">Train</a>
@@ -139,6 +140,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 </nav>
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
   <button class="mobile-nav-close" id="menuClose" aria-label="Close menu">&#10005;</button>
+  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent)">Open Day, 23 Jan</a>
   <a href="https://crazystrength.co.uk/education.html">Education</a>
   <details>
     <summary>Train</summary>
@@ -323,7 +325,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
   var mobileNav=document.getElementById('mobileNav');
   if(!menuBtn||!mobileNav)return;
   function closeMenu(){mobileNav.classList.remove('open');mobileNav.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false')}
-  menuBtn.addEventListener('click',function(){mobileNav.classList.add('open');mobileNav.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true')});
+  menuBtn.addEventListener('click',function(){if(mobileNav.classList.contains('open')){closeMenu();return}mobileNav.classList.add('open');mobileNav.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true')});
   menuClose.addEventListener('click',closeMenu);
   mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
@@ -341,8 +343,8 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
       var email=form.querySelector('input[type="email"]').value;
       if(!email)return;
       fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
-        .then(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You\'re in.</p>'})
-        .catch(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You\'re in.</p>'});
+        .then(function(r){if(!r.ok)throw new Error('signup failed');form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You\'re in.</p>'})
+        .catch(function(){var m=form.querySelector('.form-err')||form.appendChild(document.createElement('p'));m.className='form-err';m.style.cssText='flex-basis:100%;margin:0';m.setAttribute('role','alert');m.textContent='That did not go through. Try again, or email contact@crazystrength.co.uk.';});
     });
   });
 })();

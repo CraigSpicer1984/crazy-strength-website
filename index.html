@@ -609,13 +609,13 @@ h1, h2, h3, h4 {
 
 /* ── Mobile nav ──────────────────────────────────────────────── */
 .mobile-nav {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1200;
   background: var(--ground);
   display: flex; flex-direction: column;
   padding: 5rem var(--gutter) 2rem;
   transform: translateX(100%);
   transition: transform .3s ease;
-  overflow: hidden;
+  overflow-y: auto;
   visibility: hidden;
 }
 .mobile-nav.open { transform: none; visibility: visible; }
@@ -627,6 +627,10 @@ h1, h2, h3, h4 {
   padding: .6rem 0;
   border-bottom: 1px solid rgba(244,244,239,.08);
 }
+.mobile-nav details { border-bottom: 1px solid rgba(244,244,239,.08); }
+.mobile-nav summary { font-family: var(--font-display); font-size: 2.5rem; line-height: 1.55; padding: .6rem 0; cursor: pointer; list-style: none; }
+.mobile-nav summary::-webkit-details-marker { display: none; }
+.mobile-nav details a { display: block; font-size: 1.6rem; padding-left: 1rem; }
 .mobile-nav a:last-child { border: none; }
 .mobile-nav-close {
   position: absolute; top: 1.2rem; right: var(--gutter);
@@ -703,6 +707,7 @@ h1, h2, h3, h4 {
     CRAZY<span>STRENGTH</span>
   </a>
   <ul class="nav-links" role="list">
+    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
     <li><a href="https://crazystrength.co.uk/education.html">Education</a></li>
     <li class="nav-drop">
       <a href="index.html#programmes">Train</a>
@@ -728,6 +733,7 @@ h1, h2, h3, h4 {
 <!-- Mobile nav -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
   <button class="mobile-nav-close" id="menuClose" aria-label="Close menu">✕</button>
+  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent)">Open Day, 23 Jan</a>
   <a href="https://crazystrength.co.uk/education.html">Education</a>
   <details>
     <summary>Train</summary>
@@ -1018,7 +1024,7 @@ h1, h2, h3, h4 {
     <p class="reveal reveal-d1">Crazy Strength was established by Craig Spicer — 30 years in strength sport, a decade as Head Coach for British Army Weightlifting and Army Powerlifting, and the person who built this place on one conviction: everyone has more in them than they think.</p>
     <p class="reveal reveal-d2">That is what #BeAGoodHuman means here. It is not a tagline. It is how we coach, how we run the facility, and the standard we hold ourselves to every day.</p>
     <div class="reveal reveal-d3">
-      <a class="btn btn-ghost" href="https://crazystrength.co.uk/team.html">Meet the team</a>
+      <a class="btn btn-ghost" href="https://crazystrength.co.uk/meet-the-team">Meet the team</a>
     </div>
     <ul class="timeline reveal">
       <li>
@@ -1125,11 +1131,11 @@ h1, h2, h3, h4 {
     <div class="footer-col">
       <h4>Crazy Strength</h4>
       <ul>
-        <li><a href="https://crazystrength.co.uk/team.html">The Team</a></li>
+        <li><a href="https://crazystrength.co.uk/meet-the-team">The Team</a></li>
         <li><a href="https://crazystrength.co.uk/shop.html">Shop</a></li>
         <li><a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new">Free Taster Session</a></li>
         <li><a href="https://wa.me/447734824897" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="https://crazystrength.co.uk/privacy-policy">Privacy Policy</a></li>
+        <li><a href="https://crazystrength.co.uk/privacy">Privacy Policy</a></li>
       </ul>
     </div>
   </div>

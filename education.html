@@ -204,6 +204,7 @@ section{padding:var(--gap) var(--gutter)}
 <nav class="nav" aria-label="Main navigation">
   <a class="nav-logo" href="https://crazystrength.co.uk">CRAZY<span>STRENGTH</span></a>
   <ul class="nav-links" role="list">
+    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
     <li><a href="education.html" class="active">Education</a></li>
     <li class="nav-drop">
       <a href="index.html#programmes">Train</a>
@@ -227,6 +228,7 @@ section{padding:var(--gap) var(--gutter)}
 
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
   <button class="mobile-nav-close" id="menuClose" aria-label="Close menu">&#10005;</button>
+  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent)">Open Day, 23 Jan</a>
   <a href="education.html">Education</a>
   <a href="powerlifting.html">Powerlifting</a>
   <a href="weightlifting.html">Olympic Weightlifting</a>
@@ -343,7 +345,7 @@ section{padding:var(--gap) var(--gutter)}
   <div class="course reveal">
     <div class="course-header">
       <h3>Combined Level 1 &amp; Level 2</h3>
-      <p>Take both qualifications back to back over one weekend and save &pound;100 on the individual course prices. The most efficient way to progress from complete beginner to independently licensed coach in a single weekend at Crazy Strength.</p>
+      <p>Book both qualifications together and save &pound;75 on the individual course prices. Level 1 is on 6 March and Level 2 on 24 April, so you go from complete beginner to independently licensed coach in seven weeks at Crazy Strength.</p>
     </div>
     <div class="dates">
       <div class="date-card">
@@ -473,7 +475,7 @@ section{padding:var(--gap) var(--gutter)}
   var menuClose=document.getElementById('menuClose');
   var mobileNav=document.getElementById('mobileNav');
   function closeMenu(){mobileNav.classList.remove('open');mobileNav.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false')}
-  menuBtn.addEventListener('click',function(){mobileNav.classList.add('open');mobileNav.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true')});
+  menuBtn.addEventListener('click',function(){if(mobileNav.classList.contains('open')){closeMenu();return}mobileNav.classList.add('open');mobileNav.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true')});
   menuClose.addEventListener('click',closeMenu);
   mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
