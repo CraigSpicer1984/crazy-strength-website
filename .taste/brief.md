@@ -35,7 +35,7 @@ Competitor test: could a CrossFit box or a commercial gym say this? No — the s
 - **Process:** How it actually works — taster → coached sessions → pick your path → compete if you want.
 - **Proof:** 96 × 5.0 Google reviews + one real supplied quote (Christine Spicer, Ladies That Lift member).
 - **Story:** Craig — 25 years, Army, British Powerlifting, still competing.
-- **Visit:** Unit 13, The Beacon Centre, Solstice Park, Amesbury, SP4 7QA. Open 05:00–23:00.
+- **Visit:** Unit 13, The Beacon Centre, Solstice Park, Amesbury, SP4 7SZ. Open 05:00–23:00.
 - **Footer:** Name large. Essential links. Picture credits.
 
 ## Direction choice
