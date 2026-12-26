@@ -307,20 +307,39 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
     <div class="tt-day">
       <div class="tt-day-name">Monday</div>
       <div class="tt-slots">
-        <div class="tt-slot"><strong>19:00</strong><span>Ladies That Lift</span></div>
+        <div class="tt-slot"><strong>09:15</strong><span>Morning Session</span></div>
+      </div>
+    </div>
+    <div class="tt-day">
+      <div class="tt-day-name">Tuesday</div>
+      <div class="tt-slots">
+        <div class="tt-slot"><strong>07:00</strong><span>Early Session</span></div>
+        <div class="tt-slot"><strong>09:15</strong><span>Morning Session</span></div>
+        <div class="tt-slot"><strong>13:00</strong><span>Lunchtime Session</span></div>
+        <div class="tt-slot"><strong>18:00</strong><span>Evening Session</span></div>
+        <div class="tt-slot"><strong>19:00</strong><span>Evening Session</span></div>
       </div>
     </div>
     <div class="tt-day">
       <div class="tt-day-name">Wednesday</div>
       <div class="tt-slots">
-        <div class="tt-slot"><strong>09:30</strong><span>Morning Session</span></div>
-        <div class="tt-slot"><strong>19:30</strong><span>Evening Session</span></div>
+        <div class="tt-slot"><strong>09:15</strong><span>Morning Session</span></div>
       </div>
     </div>
     <div class="tt-day">
-      <div class="tt-day-name">Saturday</div>
+      <div class="tt-day-name">Thursday</div>
       <div class="tt-slots">
-        <div class="tt-slot"><strong>10:00</strong><span>Weekend Session</span></div>
+        <div class="tt-slot"><strong>09:15</strong><span>Morning Session</span></div>
+        <div class="tt-slot"><strong>13:00</strong><span>Lunchtime Session</span></div>
+        <div class="tt-slot"><strong>18:00</strong><span>Evening Session</span></div>
+        <div class="tt-slot"><strong>19:00</strong><span>Evening Session</span></div>
+      </div>
+    </div>
+    <div class="tt-day">
+      <div class="tt-day-name">Friday</div>
+      <div class="tt-slots">
+        <div class="tt-slot"><strong>07:00</strong><span>Early Session</span></div>
+        <div class="tt-slot"><strong>09:15</strong><span>Morning Session</span></div>
       </div>
     </div>
   </div>
@@ -480,8 +499,8 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
       var email = form.querySelector('input[type="email"]').value;
       if(!email)return;
       fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
-        .then(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You're in.</p>'})
-        .catch(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You're in.</p>'});
+        .then(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You\'re in.</p>'})
+        .catch(function(){form.innerHTML='<p style="color:var(--accent);font-family:var(--font-display);font-size:1.2rem">You\'re in.</p>'});
     });
   });
 })();

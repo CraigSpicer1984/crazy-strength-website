@@ -302,7 +302,6 @@ details[open] summary{color:var(--red)}
   <a href="meet-the-team.html" onclick="mm()">Team</a>
   <a href="events.html" onclick="mm()">Events</a>
   <a href="blog.html" onclick="mm()">Blog</a>
-  <a href="fundraising.html" onclick="mm()" style="color:#e8220a">&#10084; Stand Up To Cancer</a>
   <a href="shop.html" onclick="mm()">Shop</a>
   <a href="contact.html" onclick="mm()">Contact Us</a>
 </div>
@@ -399,7 +398,7 @@ details[open] summary{color:var(--red)}
     <a href="the-den.html">The Den</a>
     <a href="personal-trainers.html">Personal Trainers</a>
     <a href="index.html#faq">FAQ</a>
-    <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="fundraising.html">&#10084; Stand Up To Cancer</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a>
   </nav>
   <div style="width:100%;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding-top:1.2rem;margin-top:1.2rem;border-top:1px solid var(--bdr)">
     <a href="https://www.instagram.com/crazystrengthhq" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;color:var(--gry);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s" onmouseover="this.style.color='#e1306c'" onmouseout="this.style.color='var(--gry)'">&#128247; @crazystrengthhq</a>
@@ -476,8 +475,8 @@ function getResult(g1, g2, g3, g4) {
   };
   if (g1 === 'E') return {
     name: 'CUBS Programme',
-    desc: "Our 3-stage junior development pathway, open from age 6+. We build technique, confidence and a lifelong love of training in a safe, structured and fun environment.",
-    detail: "Ages 6+ &middot; 3 stages &middot; Mon&ndash;Fri sessions available",
+    desc: "Our 3-stage junior development pathway, open from age 8. We build technique, confidence and a lifelong love of training in a safe, structured and fun environment.",
+    detail: "Ages 8&ndash;16 &middot; 3 stages &middot; Mon&ndash;Sat sessions available",
     url: 'cubs.html', cta: 'Explore CUBS'
   };
   if (g3 === 'D') return {
@@ -489,12 +488,12 @@ function getResult(g1, g2, g3, g4) {
   if (g1 === 'B' && g3 === 'B' && (g2 === 'A' || g2 === 'B')) return {
     name: 'Ladies That Lift',
     desc: "Women-only strength training built on support, confidence and real results. No experience needed — just turn up and we&rsquo;ll handle the rest.",
-    detail: "Tue &amp; Thu &middot; Multiple time slots &middot; Women only",
+    detail: "Mon&ndash;Fri &middot; Multiple time slots &middot; Women only",
     url: 'ladies-that-lift.html', cta: 'Join Ladies That Lift'
   };
   if (g1 === 'B' && g3 === 'B' && g2 === 'C') return {
-    name: 'Ladies That Lift or Ladies That Lift Lite',
-    desc: "With your experience, you&rsquo;d suit either of our women-only programmes. LTL Lite is a great step up for those looking to push further.",
+    name: 'Ladies That Lift',
+    desc: "With your experience, you&rsquo;ll fit straight in. Women-only, fully coached, and programmed for where you are now.",
     detail: "Women only &middot; Multiple sessions per week",
     url: 'ladies-that-lift.html', cta: 'Ladies That Lift'
   };
