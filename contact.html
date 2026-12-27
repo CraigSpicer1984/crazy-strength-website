@@ -368,13 +368,13 @@ details[open] summary{color:var(--red)}
       <p style="font-size:.88rem;color:var(--gry);margin-bottom:1.5rem">Fill in the form and we&rsquo;ll get back to you.</p>
       <form id="cform" novalidate>
         <div class="fgrow">
-          <div class="fg"><label>First Name *</label><input type="text" id="cfn" required placeholder="Jane"></div>
-          <div class="fg"><label>Last Name</label><input type="text" id="cln" placeholder="Smith"></div>
+          <div class="fg"><label for="cfn">First Name *</label><input type="text" id="cfn" autocomplete="given-name" required placeholder="Jane"></div>
+          <div class="fg"><label for="cln">Last Name</label><input type="text" id="cln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email *</label><input type="email" id="cem" required placeholder="jane&#64;example.com"></div>
-        <div class="fg"><label>Phone (optional)</label><input type="tel" id="cph" placeholder="07700 000000"></div>
+        <div class="fg"><label for="cem">Email *</label><input type="email" id="cem" autocomplete="email" required placeholder="jane&#64;example.com"></div>
+        <div class="fg"><label for="cph">Phone (optional)</label><input type="tel" id="cph" autocomplete="tel" placeholder="07700 000000"></div>
         <div class="fg">
-          <label>Service of Interest *</label>
+          <label for="csvc">Service of Interest *</label>
           <select id="csvc" required>
             <option value="" disabled selected>Select a service&hellip;</option>
             <option>Powerlifting</option><option>Weightlifting</option><option>Ladies That Lift</option>
@@ -384,8 +384,9 @@ details[open] summary{color:var(--red)}
             <option>General Enquiry</option>
           </select>
         </div>
-        <div class="fg"><label>Message *</label><textarea id="cmsg" required placeholder="Tell us a bit about yourself and what you&rsquo;re looking for&hellip;"></textarea></div>
-        <div id="ferr" class="ferr"></div>
+        <div class="fg"><label for="cmsg">Message *</label><textarea id="cmsg" required placeholder="Tell us a bit about yourself and what you&rsquo;re looking for&hellip;"></textarea></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="cweb">Leave this empty</label><input type="text" id="cweb" tabindex="-1" autocomplete="off"></div>
+        <div id="ferr" class="ferr" role="alert"></div>
         <button type="submit" class="fsbtn" id="fsbtn">Send Message &rarr;</button>
         <div id="ffail" class="ferr" role="alert">That did not send. <a id="fml" href="mailto:contact@crazystrength.co.uk" style="color:inherit;text-decoration:underline">Email it to us</a> or <a id="fwa" href="https://wa.me/447734824897" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">send it on WhatsApp</a>. Your message is filled in for you.</div>
       </form>
@@ -445,21 +446,21 @@ details[open] summary{color:var(--red)}
 </script>
 
 <script>
-var FPID='xeepjebr'; // Formspree form
 document.getElementById('cform').addEventListener('submit',function(e){
   e.preventDefault();
   var form=this,v=function(id){return document.getElementById(id).value.trim()};
   var err=document.getElementById('ferr'),fail=document.getElementById('ffail'),btn=document.getElementById('fsbtn');
   err.style.display='none';fail.style.display='none';
   if(!v('cfn')||!v('cem')||!v('csvc')||!v('cmsg')){err.textContent='Please fill in all required fields.';err.style.display='block';return;}
+  if(!document.getElementById('cem').checkValidity()){err.textContent='Please check your email address.';err.style.display='block';return;}
   var name=(v('cfn')+' '+v('cln')).trim();
   btn.disabled=true;btn.textContent='Sending...';
-  fetch('https://formspree.io/f/'+FPID,{
+  fetch('/api/contact',{
     method:'POST',
     headers:{'Accept':'application/json','Content-Type':'application/json'},
-    body:JSON.stringify({name:name,email:v('cem'),phone:v('cph'),service:v('csvc'),message:v('cmsg'),_subject:'New Enquiry - '+v('csvc')+' - Crazy Strength',_replyto:v('cem')})
+    body:JSON.stringify({name:name,email:v('cem'),phone:v('cph'),service:v('csvc'),message:v('cmsg'),website:v('cweb')})
   }).then(function(r){
-    if(!r.ok)throw new Error('Formspree '+r.status);
+    if(!r.ok)throw new Error('Contact '+r.status);
     form.style.display='none';document.getElementById('fok').style.display='block';
   }).catch(function(){
     var body='Name: '+name+'\nEmail: '+v('cem')+(v('cph')?'\nPhone: '+v('cph'):'')+'\nInterested in: '+v('csvc')+'\n\n'+v('cmsg');
