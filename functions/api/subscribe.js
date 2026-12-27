@@ -56,10 +56,11 @@ export async function onRequestPost(context) {
       });
     }
 
-    const errBody = await brevoRes.text();
-    console.error('Brevo error:', brevoRes.status, errBody);
-    return new Response(JSON.stringify({ error: 'Signup failed' }), {
-      status: 502,
+    const detail = await brevoRes.json().catch(() => ({}));
+    console.error('Brevo error:', brevoRes.status, detail.code, detail.message);
+    // 500, not 502: Cloudflare swaps the body of a 502 for its own error page.
+    return new Response(JSON.stringify({ error: `Signup failed (${brevoRes.status} ${detail.code || ''})` }), {
+      status: 500,
       headers: corsHeaders,
     });
   } catch (err) {
