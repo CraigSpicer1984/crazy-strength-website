@@ -739,6 +739,13 @@ h1, h2, h3, h4 {
 .hero-event .hero-event-note { font-size: .85rem; margin: 1rem 0 0; }
 .hero-event-more { display: block; padding: .75rem 0 0; color: var(--ink); font-size: .9rem; }
 @media(min-width:1101px) { .hero:has(.hero-event) { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; } .hero:has(.hero-event) .hero-h1 { font-size: clamp(4.5rem, 8vw, 8.5rem); } .hero-event { flex: 0 0 360px; margin-top: 0; } }
+
+/* Free Ladies That Lift sessions, January 2027 */
+.free-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.75rem;list-style:none;padding:0}
+.free-dates li{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1.5rem;background:#0a0a0a;border-top:4px solid var(--accent);border-radius:var(--r,4px)}
+.free-dates strong{font-family:var(--font-display);font-weight:400;font-size:1.8rem;line-height:1.05;color:#f4f4ef}
+.free-dates span{color:rgba(244,244,239,.8);margin-bottom:1rem}
+.free-dates .btn{margin-top:auto}
 </style>
 </head>
 <body>
@@ -822,6 +829,8 @@ h1, h2, h3, h4 {
   <div class="ticker-track">
     <a href="https://crazystrength.co.uk/cubs#talent-id" class="tick-item" data-until="2027-01-09T00:00:00Z">BWL Talent ID Day · Sat 9 Jan · Ages 15 to 20</a>
     <span class="tick-sep" data-until="2027-01-09T00:00:00Z">·</span>
+    <a href="https://crazystrength.co.uk/ladies-that-lift#free-sessions" class="tick-item" data-until="2027-01-12T19:00:00Z">Free Ladies That Lift · 7, 9 and 12 Jan</a>
+    <span class="tick-sep" data-until="2027-01-12T19:00:00Z">·</span>
     <a href="https://crazystrength.co.uk/open-day" class="tick-item">Open Day · Sat 23 Jan · 12:00 to 16:00 · Free Entry</a>
     <span class="tick-sep">·</span>
     <a href="https://crazystrength.co.uk/events.html" class="tick-item">BP SW Regional · Sat 29 May 2027</a>
@@ -831,6 +840,8 @@ h1, h2, h3, h4 {
     <!-- duplicate for seamless loop -->
     <a href="https://crazystrength.co.uk/cubs#talent-id" class="tick-item" data-until="2027-01-09T00:00:00Z">BWL Talent ID Day · Sat 9 Jan · Ages 15 to 20</a>
     <span class="tick-sep" data-until="2027-01-09T00:00:00Z">·</span>
+    <a href="https://crazystrength.co.uk/ladies-that-lift#free-sessions" class="tick-item" data-until="2027-01-12T19:00:00Z">Free Ladies That Lift · 7, 9 and 12 Jan</a>
+    <span class="tick-sep" data-until="2027-01-12T19:00:00Z">·</span>
     <a href="https://crazystrength.co.uk/open-day" class="tick-item">Open Day · Sat 23 Jan · 12:00 to 16:00 · Free Entry</a>
     <span class="tick-sep">·</span>
     <a href="https://crazystrength.co.uk/events.html" class="tick-item">BP SW Regional · Sat 29 May 2027</a>
@@ -883,6 +894,17 @@ h1, h2, h3, h4 {
     <a class="btn btn-white" href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
     <a class="btn btn-white" href="https://crazystrength.co.uk/weightlifting">Weightlifting</a>
   </div>
+</section>
+
+<!-- Free Ladies That Lift sessions, January 2027 -->
+<section class="finder" style="padding-bottom:var(--gap,4rem)" data-until="2027-01-12T19:00:00Z" aria-labelledby="ltl-free-title">
+  <h2 class="finder-title" id="ltl-free-title">FREE LADIES THAT LIFT SESSIONS</h2>
+  <p style="margin-top:1rem">Free coached sessions for women this January. You do not need any lifting experience and you do not need to be strong already. All abilities are welcome. Come on your own or bring a friend.</p>
+  <ul class="free-dates">
+    <li data-until="2027-01-07T19:00:00Z"><strong>Thursday 7 January</strong><span>19:00 to 20:00</span><a class="btn btn-primary" href="https://www.evini.com/locations/390/trials/d84b33e5eb?chosen=1&amp;event_id=6836325" target="_blank" rel="noopener">Book Thursday</a></li>
+    <li data-until="2027-01-09T10:00:00Z"><strong>Saturday 9 January</strong><span>10:00 to 11:00</span><a class="btn btn-primary" href="https://wa.me/447734824897?text=Hi%2C%20I%27d%20like%20to%20book%20the%20free%20Ladies%20That%20Lift%20session%20on%20Saturday%209%20January." target="_blank" rel="noopener">Message to Book</a></li>
+    <li data-until="2027-01-12T19:00:00Z"><strong>Tuesday 12 January</strong><span>19:00 to 20:00</span><a class="btn btn-primary" href="https://www.evini.com/locations/390/trials/d84b33e5eb?chosen=1&amp;event_id=6878845" target="_blank" rel="noopener">Book Tuesday</a></li>
+  </ul>
 </section>
 
 <!-- Numbers -->

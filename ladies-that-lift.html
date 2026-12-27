@@ -223,6 +223,13 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 .nav-links{gap:1.05rem}
 .nav-links>li>a{font-size:.86rem;white-space:nowrap}
 @media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
+
+/* Free Ladies That Lift sessions, January 2027 */
+.free-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.75rem;list-style:none;padding:0}
+.free-dates li{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1.5rem;background:#1c1c1c;border-top:4px solid var(--accent);border-radius:var(--r,4px)}
+.free-dates strong{font-family:var(--font-display);font-weight:400;font-size:1.8rem;line-height:1.05;color:#f4f4ef}
+.free-dates span{color:rgba(244,244,239,.8);margin-bottom:1rem}
+.free-dates .btn{margin-top:auto}
 </style>
 </head>
 <body>
@@ -307,6 +314,16 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
     </div>
   </div>
 </div>
+
+<section class="section" id="free-sessions" data-until="2027-01-12T19:00:00Z" style="padding-bottom:var(--gap);scroll-margin-top:60px">
+  <h2 class="sh">Free Sessions This January</h2>
+  <p>Free coached sessions for women this January. You do not need any lifting experience and you do not need to be strong already. All abilities are welcome. Come on your own or bring a friend.</p>
+  <ul class="free-dates">
+    <li data-until="2027-01-07T19:00:00Z"><strong>Thursday 7 January</strong><span>19:00 to 20:00</span><a class="btn btn-primary" href="https://www.evini.com/locations/390/trials/d84b33e5eb?chosen=1&amp;event_id=6836325" target="_blank" rel="noopener">Book Thursday</a></li>
+    <li data-until="2027-01-09T10:00:00Z"><strong>Saturday 9 January</strong><span>10:00 to 11:00</span><a class="btn btn-primary" href="https://wa.me/447734824897?text=Hi%2C%20I%27d%20like%20to%20book%20the%20free%20Ladies%20That%20Lift%20session%20on%20Saturday%209%20January." target="_blank" rel="noopener">Message to Book</a></li>
+    <li data-until="2027-01-12T19:00:00Z"><strong>Tuesday 12 January</strong><span>19:00 to 20:00</span><a class="btn btn-primary" href="https://www.evini.com/locations/390/trials/d84b33e5eb?chosen=1&amp;event_id=6878845" target="_blank" rel="noopener">Book Tuesday</a></li>
+  </ul>
+</section>
 
 <section class="section section-alt reveal">
   <div class="info-row">
@@ -541,5 +558,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 })();
 </script>
 
+<script>document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-until')))e.remove()});</script>
 </body>
 </html>
