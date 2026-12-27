@@ -67,7 +67,7 @@ export async function onRequestPost(context) {
       const detail = await res.json().catch(() => ({}));
       console.error('Brevo error:', res.status, detail.code, detail.message);
       // 500, not 502: Cloudflare swaps the body of a 502 for its own error page.
-      return json({ error: `Could not send (${res.status} ${detail.code || ''})` }, 500);
+      return json({ error: `Could not send (${res.status} ${detail.code || ''}${/IP address/i.test(detail.message || '') ? ' ip' : ''})` }, 500);
     }
     return json({ ok: true });
   } catch (err) {
