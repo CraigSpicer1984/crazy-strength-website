@@ -22,6 +22,7 @@
 <style>
 /* ── Tokens ──────────────────────────────────────────────────── */
 :root {
+  --accent-text:#ff4a2e;
   --ground:   #0a0a0a;
   --surface:  #141414;
   --surface2: #1c1c1c;
@@ -110,12 +111,12 @@ h1, h2, h3, h4 {
 .nav-cta:hover { background: var(--accent2); }
 .nav-drop{position:relative}
 .nav-drop>a{display:flex;align-items:center;gap:.25rem}
-.nav-drop>a::after{content:'▾';font-size:.55rem;opacity:.6}
+.nav-drop>a::after{content:'▾';font-size:.85rem;opacity:.6}
 .nav-dropmenu{display:none;position:absolute;top:100%;left:0;
   background:var(--surface);border:1px solid rgba(244,244,239,.1);
   min-width:220px;z-index:1100;padding-top:8px;padding-bottom:.5rem;border-radius:2px}
 .nav-drop:hover .nav-dropmenu{display:block}
-.nav-dropmenu a{display:block;padding:.6rem 1.2rem;font-size:.82rem;
+.nav-dropmenu a{display:block;padding:.6rem 1.2rem;font-size:.85rem;
   color:rgba(244,244,239,.7);text-decoration:none;transition:all .12s;white-space:nowrap}
 .nav-dropmenu a:hover{color:var(--ink);background:var(--surface2)}
 .nav-hamburger {
@@ -149,7 +150,7 @@ h1, h2, h3, h4 {
   color: #fff;
   min-height: 36px;
 }
-.tick-sep { color: rgba(255,255,255,.4); padding: 0 .5rem; }
+.tick-sep { color:rgba(255,255,255,.68); padding: 0 .5rem; }
 @keyframes ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -235,11 +236,9 @@ h1, h2, h3, h4 {
 .jan-launch-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 .section-label {
-  font-size: .75rem;
+  font-size:.85rem;
   font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent);
+  color:var(--accent-text);
   margin-bottom: 1rem;
 }
 
@@ -309,7 +308,7 @@ h1, h2, h3, h4 {
   margin-bottom: 1rem;
 }
 .prog-card-meta {
-  font-size: .82rem;
+  font-size:.85rem;
   color: var(--muted);
   margin-bottom: 1.2rem;
   display: flex; flex-direction: column; gap: .2rem;
@@ -412,7 +411,7 @@ h1, h2, h3, h4 {
   content: '\201C';
   font-family: var(--font-display);
   font-size: 5rem;
-  color: var(--accent);
+  color:var(--accent-text);
   line-height: 0;
   vertical-align: -1.8rem;
   margin-right: .2rem;
@@ -443,7 +442,7 @@ h1, h2, h3, h4 {
   margin-bottom: .3rem;
 }
 .number-item dd {
-  font-size: .82rem;
+  font-size:.85rem;
   color: #fff;
   line-height: 1.4;
 }
@@ -595,7 +594,7 @@ h1, h2, h3, h4 {
 .footer-col li { margin-bottom: .4rem; }
 .footer-col a {
   font-size: .88rem;
-  color: rgba(244,244,239,.55);
+  color:rgba(244,244,239,.68);
   text-decoration: none;
   transition: color .15s;
 }
@@ -612,8 +611,8 @@ h1, h2, h3, h4 {
 .footer-bottom {
   display: flex; justify-content: space-between; align-items: flex-start;
   flex-wrap: wrap; gap: 1rem;
-  font-size: .82rem;
-  color: rgba(244,244,239,.5);
+  font-size:.85rem;
+  color:rgba(244,244,239,.68);
   line-height: 1.7;
 }
 .footer-bottom a { color: rgba(244,244,239,.6); }
@@ -687,7 +686,7 @@ h1, h2, h3, h4 {
   .hero-actions .btn-primary { width: 100%; text-align: center; justify-content: center; }
   .hero-actions .btn-wa,
   .hero-actions .btn-ghost {
-    font-size: .8rem;
+    font-size:.85rem;
     padding: .6rem 1.25rem;
     opacity: .8;
   }
@@ -728,7 +727,7 @@ h1, h2, h3, h4 {
 .faq details:last-child{border-bottom:1px solid rgba(244,244,239,.12)}
 .faq summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem 0;min-height:44px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--accent)}
+.faq summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--accent-text)}
 .faq details[open] summary::after{content:'\2013'}
 .faq p{color:rgba(244,244,239,.7);line-height:1.65;max-width:68ch;padding-bottom:1.25rem}
 .faq p a{color:var(--ink)}
@@ -746,20 +745,29 @@ h1, h2, h3, h4 {
 .free-dates strong{font-family:var(--font-display);font-weight:400;font-size:1.8rem;line-height:1.05;color:#f4f4ef}
 .free-dates span{color:rgba(244,244,239,.8);margin-bottom:1rem}
 .free-dates .btn{margin-top:auto}
+.footer-bottom .csf-social{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem}.footer-bottom a{color:rgba(244,244,239,.8)}
+main .section.section-alt,main .section.section-alt+.section{padding-top:var(--gap)}
+@media(max-width:600px){.hero-actions .btn{width:100%;justify-content:center;text-align:center;font-size:1rem!important;padding:.8rem 1rem!important}}
+.nav-logo{gap:.6rem}.nav-logo b{font-weight:400}.nav-logo .cs-mark{width:66px;height:28px}.cs-flogo{width:150px;height:auto;margin-bottom:2rem;display:block}
+@media(max-width:900px){.phero-bg,.hero>.hero-bg,.blog-hero-bg{filter:brightness(.62)}}
+@media(max-width:1280px) and (min-width:901px){.nav-links{gap:1rem}.nav-links a{font-size:.85rem}.nav-logo .cs-mark{width:52px;height:22px}}
+.faq details{border:0!important;background:var(--surface);margin-bottom:.5rem;padding:0 1.25rem}.section-alt .faq details,.faq.on-surface details{background:var(--surface2)}
+.hero-event{border-width:4px 0 0!important}
+.nav-links a:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
 
 <!-- Nav -->
 <nav class="nav" aria-label="Main navigation">
-  <a class="nav-logo" href="https://crazystrength.co.uk">
-    CRAZY<span>STRENGTH</span>
+  <a class="nav-logo" href="https://crazystrength.co.uk"><img class="cs-mark" src="/assets/logo-bear.png" alt="" width="66" height="28"><b>CRAZY<span>STRENGTH</span></b>
   </a>
   <ul class="nav-links" role="list">
-    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
+    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent-text);font-weight:700">Open Day</a></li>
     <li class="nav-drop">
       <a href="https://crazystrength.co.uk/#programmes">Train</a>
       <div class="nav-dropmenu">
+        <a href="https://crazystrength.co.uk/which-programme">Which Programme?</a>
         <a href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
         <a href="https://crazystrength.co.uk/weightlifting">Olympic Weightlifting</a>
         <a href="https://crazystrength.co.uk/ladies-that-lift">Ladies That Lift</a>
@@ -795,11 +803,12 @@ h1, h2, h3, h4 {
 <!-- Mobile nav -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
   <button class="mobile-nav-close" id="menuClose" aria-label="Close menu">✕</button>
-  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent)">Open Day, 23 Jan</a>
+  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent-text)">Open Day, 23 Jan</a>
   <a href="https://crazystrength.co.uk/education.html">Education</a>
   <details>
     <summary>Train</summary>
     <div class="mobile-train-links">
+      <a href="https://crazystrength.co.uk/which-programme">Which Programme?</a>
       <a href="https://crazystrength.co.uk/powerlifting.html">Powerlifting</a>
       <a href="https://crazystrength.co.uk/weightlifting.html">Olympic Weightlifting</a>
       <a href="https://crazystrength.co.uk/ladies-that-lift.html">Ladies That Lift</a>
@@ -821,7 +830,7 @@ h1, h2, h3, h4 {
   <a href="https://crazystrength.co.uk/blog">Blog</a>
   <a href="https://crazystrength.co.uk/shop.html">Shop</a>
   <a href="https://crazystrength.co.uk/contact">Contact</a>
-  <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent)">Book a Free Taster →</a>
+  <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent-text)">Book a Free Taster →</a>
 </nav>
 
 <!-- Ticker -->
@@ -1236,6 +1245,7 @@ h1, h2, h3, h4 {
 
 <!-- Footer -->
 <footer class="footer">
+  <img class="cs-flogo" src="/assets/logo.png" alt="Crazy Strength, #BeAGoodHuman" width="150" height="128" loading="lazy">
   <div class="footer-links">
     <div class="footer-col">
       <h4>Train</h4>
@@ -1271,7 +1281,7 @@ h1, h2, h3, h4 {
     </div>
   </div>
   <div class="footer-name" aria-hidden="true">CRAZY STRENGTH</div>
-  <div class="footer-bottom">
+  <div class="footer-bottom"><p class="csf-social"><a href="https://www.instagram.com/crazystrengthhq" target="_blank" rel="noopener">Instagram @crazystrengthhq</a> <a href="https://www.instagram.com/craig.spicer" target="_blank" rel="noopener">Instagram @craig.spicer</a> <a href="https://www.facebook.com/crazystrengthuk" target="_blank" rel="noopener">Facebook</a> <a href="https://www.tiktok.com/@crazy.strength" target="_blank" rel="noopener">TikTok @crazy.strength</a> <a href="https://wa.me/447734824897" target="_blank" rel="noopener">WhatsApp +44 7734 824897</a></p><p><a href="https://crazystrength.co.uk/fundraiser">Fundraiser</a> &middot; <a href="https://crazystrength.co.uk/contact">Contact</a> &middot; #BeAGoodHuman</p>
     <p>© 2026 Crazy Strength UK Limited · Unit 13, The Beacon Centre, Solstice Park, Amesbury SP4 7SZ · <a href="https://crazystrength.co.uk">crazystrength.co.uk</a></p>
     <p>
       Photography: Competition and member photos by Scott Shots Photography, Novice Powerlifting Competition, May 2025.
@@ -1287,7 +1297,7 @@ document.documentElement.classList.add('js-ready');
 const revealEls = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
-}, { threshold: 0.08 });
+}, {threshold:0,rootMargin:'0px 0px 300px 0px'});
 revealEls.forEach(el => io.observe(el));
 
 // ── Programme finder ──────────────────────────────────────────

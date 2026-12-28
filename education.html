@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
 <style>
-:root{
+:root{--accent-text:#ff4a2e;
   --ground:#0a0a0a;--surface:#141414;--surface2:#1c1c1c;
   --ink:#f4f4ef;--muted:#aaa;
   --accent:#e8220a;--accent2:#c01c08;
@@ -52,13 +52,13 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 .nav-links a:hover,.nav-links a.active{color:var(--ink)}
 .nav-drop{position:relative}
 .nav-drop>a{display:flex;align-items:center;gap:.25rem}
-.nav-drop>a::after{content:'▾';font-size:.55rem;opacity:.6}
+.nav-drop>a::after{content:'▾';font-size:.85rem;opacity:.6}
 .nav-dropmenu{display:none;position:absolute;top:100%;left:0;
   background:var(--surface);border:1px solid rgba(244,244,239,.1);
   min-width:220px;z-index:200;padding-top:8px;padding-bottom:.5rem;border-radius:2px;
   list-style:none}
 .nav-drop:hover .nav-dropmenu{display:block}
-.nav-dropmenu a{display:block;padding:.6rem 1.2rem;font-size:.82rem;
+.nav-dropmenu a{display:block;padding:.6rem 1.2rem;font-size:.85rem;
   color:rgba(244,244,239,.7);text-decoration:none;transition:all .12s;white-space:nowrap}
 .nav-dropmenu a:hover{color:var(--ink);background:var(--surface2)}
 .nav-cta{display:inline-flex;align-items:center;padding:.5rem 1.2rem;
@@ -85,19 +85,19 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 .hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;
   padding:0 var(--gutter) clamp(3rem,6vw,5rem);overflow:hidden;background:var(--surface);margin-top:60px}
 .hero-bg{position:absolute;inset:0;background:
-  linear-gradient(to bottom,rgba(10,10,10,0) 30%,rgba(10,10,10,.85) 100%),
+  linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.78) 42%,rgba(10,10,10,.1) 85%,rgba(10,10,10,0) 100%),
   url('assets/pictures/wl-course-group-flex.jpg') center 40%/cover no-repeat;
   background-color:var(--surface)}
 .hero-stripe{position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent)}
 .hero-content{position:relative;z-index:1;max-width:800px}
 .hero-kicker{font-size:.9rem;font-weight:600;letter-spacing:.04em;text-transform:none;
-  color:var(--accent);margin-bottom:1.2rem}
+  color:var(--accent-text);margin-bottom:1.2rem}
 .hero h1{font-size:clamp(3.5rem,8vw,7rem);line-height:.88;color:var(--ink);
   margin-bottom:1.5rem}
 .hero-sub{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(244,244,239,.7);
   max-width:520px;line-height:1.65;margin-bottom:2rem}
 .hero-creds{display:flex;gap:2.5rem;flex-wrap:wrap}
-.hero-cred{font-size:.8rem;color:rgba(244,244,239,.5);line-height:1.4}
+.hero-cred{font-size:.85rem;color:rgba(244,244,239,.68);line-height:1.4}
 .hero-cred strong{display:block;font-size:.85rem;color:var(--ink);margin-bottom:.15rem}
 
 /* Sections */
@@ -118,7 +118,7 @@ section{padding:var(--gap) var(--gutter)}
 .sec-org{font-size:.9rem;font-weight:600;letter-spacing:.03em;text-transform:none;
   margin-bottom:.8rem}
 .sec-org-bwl{color:#4a8cff}
-.sec-org-bp{color:var(--accent)}
+.sec-org-bp{color:var(--accent-text)}
 .sec-head h2{font-size:clamp(2.4rem,5vw,4rem);color:var(--ink);margin-bottom:.9rem}
 .sec-head p{font-size:1rem;color:var(--muted);max-width:600px;line-height:1.75}
 
@@ -132,28 +132,25 @@ section{padding:var(--gap) var(--gutter)}
 .dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;
   background:rgba(244,244,239,.07);margin-top:1.5rem}
 .date-card{background:var(--ground);padding:1.6rem 1.8rem;display:flex;flex-direction:column;gap:.6rem}
-.dc-badge{font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+.dc-badge{font-size:.85rem;font-weight:600;
   padding:.2rem .55rem;border-radius:2px;display:inline-block;width:fit-content}
 .badge-bwl-l1{background:rgba(74,140,255,.1);color:#4a8cff;border:1px solid rgba(74,140,255,.25)}
 .badge-bwl-l2{background:rgba(99,179,237,.1);color:#63b3ed;border:1px solid rgba(99,179,237,.25)}
 .badge-bwl-combo{background:rgba(104,211,145,.1);color:#68d391;border:1px solid rgba(104,211,145,.25)}
-.badge-bp-l1{background:rgba(232,34,10,.1);color:var(--accent);border:1px solid rgba(232,34,10,.28)}
+.badge-bp-l1{background:rgba(232,34,10,.1);color:var(--accent-text);border:1px solid rgba(232,34,10,.28)}
 .badge-bp-l2{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.25)}
 .dc-date{font-family:var(--font-display);font-size:1.5rem;color:var(--ink);line-height:1.1}
-.dc-time{font-size:.78rem;color:var(--muted)}
+.dc-time{font-size:.85rem;color:var(--muted)}
 .dc-price{font-size:1.1rem;font-weight:600;color:var(--ink)}
-.dc-price em{font-style:normal;font-size:.82rem;font-weight:400;color:var(--muted)}
-.btn-bwl{display:inline-block;padding:.6rem 1.2rem;font-size:.73rem;font-weight:600;
-  letter-spacing:.09em;text-transform:uppercase;border-radius:2px;text-decoration:none;
+.dc-price em{font-style:normal;font-size:.85rem;font-weight:400;color:var(--muted)}
+.btn-bwl{display:inline-block;padding:.6rem 1.2rem;font-size:.85rem;font-weight:600;border-radius:2px;text-decoration:none;
   transition:background .2s;background:#1a56db;color:#fff;margin-top:.4rem}
 .btn-bwl:hover{background:#1447b8}
-.btn-ext{display:inline-block;padding:.6rem 1.2rem;font-size:.73rem;font-weight:600;
-  letter-spacing:.09em;text-transform:uppercase;border-radius:2px;text-decoration:none;
+.btn-ext{display:inline-block;padding:.6rem 1.2rem;font-size:.85rem;font-weight:600;border-radius:2px;text-decoration:none;
   transition:background .2s;background:var(--surface2);color:var(--ink);
   border:1px solid rgba(244,244,239,.12);margin-top:.4rem}
 .btn-ext:hover{border-color:var(--ink)}
-.btn-red{display:inline-block;padding:.6rem 1.2rem;font-size:.73rem;font-weight:600;
-  letter-spacing:.09em;text-transform:uppercase;border-radius:2px;text-decoration:none;
+.btn-red{display:inline-block;padding:.6rem 1.2rem;font-size:.85rem;font-weight:600;border-radius:2px;text-decoration:none;
   transition:background .2s;background:var(--accent);color:#fff;margin-top:.4rem}
 .btn-red:hover{background:var(--accent2)}
 
@@ -176,17 +173,17 @@ section{padding:var(--gap) var(--gutter)}
 /* Footer */
 .footer{background:var(--surface);padding:3rem var(--gutter) 2rem;margin-top:0}
 .footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2.5rem}
-.footer-col h4{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+.footer-col h4{font-size:.85rem;font-weight:600;
   color:var(--muted);margin-bottom:1rem}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
-.footer-col a{font-size:.85rem;color:rgba(244,244,239,.5);text-decoration:none;transition:color .15s}
+.footer-col a{font-size:.85rem;color:rgba(244,244,239,.68);text-decoration:none;transition:color .15s}
 .footer-col a:hover{color:var(--ink)}
 .footer-name{font-family:var(--font-display);font-size:clamp(3rem,10vw,8rem);line-height:.85;
   color:rgba(244,244,239,.04);letter-spacing:-.02em;margin-bottom:1.5rem;
   overflow:hidden;user-select:none}
 .footer-bottom{border-top:1px solid rgba(244,244,239,.08);padding-top:1.5rem}
-.footer-bottom p{font-size:.82rem;color:rgba(244,244,239,.35);line-height:1.6}
-.footer-bottom a{color:rgba(244,244,239,.5);text-decoration:none}
+.footer-bottom p{font-size:.85rem;color:rgba(244,244,239,.68);line-height:1.6}
+.footer-bottom a{color:rgba(244,244,239,.68);text-decoration:none}
 .footer-bottom a:hover{color:var(--ink)}
 @media(max-width:900px){.footer-links{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.footer-links{grid-template-columns:1fr}}
@@ -200,17 +197,27 @@ section{padding:var(--gap) var(--gutter)}
 .nav-links{gap:1.05rem}
 .nav-links>li>a{font-size:.86rem;white-space:nowrap}
 @media(max-width:1240px){.nav-links,.nav-cta{display:none}.nav-hamburger{display:block}}
+.footer-bottom .csf-social{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem}.footer-bottom a{color:rgba(244,244,239,.8)}
+main .section.section-alt,main .section.section-alt+.section{padding-top:var(--gap)}
+@media(max-width:600px){.hero-actions .btn{width:100%;justify-content:center;text-align:center;font-size:1rem!important;padding:.8rem 1rem!important}}
+.nav-logo{gap:.6rem}.nav-logo b{font-weight:400}.nav-logo .cs-mark{width:66px;height:28px}.cs-flogo{width:150px;height:auto;margin-bottom:2rem;display:block}
+@media(max-width:900px){.phero-bg,.hero>.hero-bg,.blog-hero-bg{filter:brightness(.62)}}
+@media(max-width:1280px) and (min-width:901px){.nav-links{gap:1rem}.nav-links a{font-size:.85rem}.nav-logo .cs-mark{width:52px;height:22px}}
+.faq details{border:0!important;background:var(--surface);margin-bottom:.5rem;padding:0 1.25rem}.section-alt .faq details,.faq.on-surface details{background:var(--surface2)}
+.hero-event{border-width:4px 0 0!important}
+.nav-links a:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Main navigation">
-  <a class="nav-logo" href="https://crazystrength.co.uk">CRAZY<span>STRENGTH</span></a>
+  <a class="nav-logo" href="https://crazystrength.co.uk"><img class="cs-mark" src="/assets/logo-bear.png" alt="" width="66" height="28"><b>CRAZY<span>STRENGTH</span></b></a>
   <ul class="nav-links" role="list">
-    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent);font-weight:700">Open Day</a></li>
+    <li><a href="https://crazystrength.co.uk/open-day" style="color:var(--accent-text);font-weight:700">Open Day</a></li>
     <li class="nav-drop">
       <a href="https://crazystrength.co.uk/#programmes">Train</a>
       <div class="nav-dropmenu">
+        <a href="https://crazystrength.co.uk/which-programme">Which Programme?</a>
         <a href="https://crazystrength.co.uk/powerlifting">Powerlifting</a>
         <a href="https://crazystrength.co.uk/weightlifting">Olympic Weightlifting</a>
         <a href="https://crazystrength.co.uk/ladies-that-lift">Ladies That Lift</a>
@@ -245,9 +252,10 @@ section{padding:var(--gap) var(--gutter)}
 
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
   <button class="mobile-nav-close" id="menuClose" aria-label="Close menu">&#10005;</button>
-  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent)">Open Day, 23 Jan</a>
+  <a href="https://crazystrength.co.uk/open-day" style="color:var(--accent-text)">Open Day, 23 Jan</a>
   <a href="education.html">Education</a>
-  <a href="powerlifting.html">Powerlifting</a>
+  <a href="https://crazystrength.co.uk/which-programme">Which Programme?</a>
+    <a href="powerlifting.html">Powerlifting</a>
   <a href="weightlifting.html">Olympic Weightlifting</a>
   <a href="ladies-that-lift.html">Ladies That Lift</a>
   <a href="legends-that-lift.html">Legends That Lift</a>
@@ -266,7 +274,7 @@ section{padding:var(--gap) var(--gutter)}
   <a href="blog.html">Blog</a>
   <a href="shop.html">Shop</a>
   <a href="https://crazystrength.co.uk/contact">Contact</a>
-  <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent)">Book a Free Taster &#8594;</a>
+  <a href="https://www.evini.com/locations/390/forms/448/5cc6fc19ef6b9905/new" style="color:var(--accent-text)">Book a Free Taster &#8594;</a>
 </nav>
 
 <!-- Hero -->
@@ -456,6 +464,7 @@ section{padding:var(--gap) var(--gutter)}
 </div>
 
 <footer class="footer">
+  <img class="cs-flogo" src="/assets/logo.png" alt="Crazy Strength, #BeAGoodHuman" width="150" height="128" loading="lazy">
   <div class="footer-links">
     <div class="footer-col">
       <h4>Train</h4>
@@ -489,7 +498,7 @@ section{padding:var(--gap) var(--gutter)}
     </div>
   </div>
   <div class="footer-name" aria-hidden="true">CRAZY STRENGTH</div>
-  <div class="footer-bottom">
+  <div class="footer-bottom"><p class="csf-social"><a href="https://www.instagram.com/crazystrengthhq" target="_blank" rel="noopener">Instagram @crazystrengthhq</a> <a href="https://www.instagram.com/craig.spicer" target="_blank" rel="noopener">Instagram @craig.spicer</a> <a href="https://www.facebook.com/crazystrengthuk" target="_blank" rel="noopener">Facebook</a> <a href="https://www.tiktok.com/@crazy.strength" target="_blank" rel="noopener">TikTok @crazy.strength</a> <a href="https://wa.me/447734824897" target="_blank" rel="noopener">WhatsApp +44 7734 824897</a></p><p><a href="https://crazystrength.co.uk/fundraiser">Fundraiser</a> &middot; <a href="https://crazystrength.co.uk/contact">Contact</a> &middot; #BeAGoodHuman</p>
     <p>&copy; 2026 Crazy Strength UK Limited &middot; Unit 13, The Beacon Centre, Solstice Park, Amesbury SP4 7SZ</p>
   </div>
 </footer>
@@ -508,7 +517,7 @@ section{padding:var(--gap) var(--gutter)}
   mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
   document.querySelectorAll('.reveal').forEach(function(el){
-    new IntersectionObserver(function(entries){if(entries[0].isIntersecting)el.classList.add('vis')},{threshold:.08}).observe(el);
+    new IntersectionObserver(function(entries){if(entries[0].isIntersecting)el.classList.add('vis')},{threshold:0,rootMargin:'0px 0px 300px 0px'}).observe(el);
   });
 })();
 </script>
