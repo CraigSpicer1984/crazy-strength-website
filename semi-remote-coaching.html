@@ -59,7 +59,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
 .reveal.vis{opacity:1;transform:translateY(0)}
 .phero{position:relative;min-height:72vh;display:flex;align-items:flex-start;padding:clamp(3rem,6vw,5rem) var(--gutter);overflow:hidden;margin-top:60px}
-.phero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.72) 35%,rgba(10,10,10,.1) 75%,rgba(10,10,10,0) 100%),url('assets/pictures/craig-about.jpg') center 8%/cover no-repeat;background-color:var(--surface)}
+.phero-bg{position:absolute;inset:0;background:url('assets/pictures/craig-about.jpg') center 8%/cover no-repeat;background-color:var(--surface)}
 .phero-content{position:relative;z-index:1;max-width:800px}
 .phero h1{font-size:clamp(3.5rem,8vw,7rem);line-height:.88;margin-bottom:1rem}
 .phero-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(244,244,239,.8);max-width:50ch;line-height:1.6;margin-bottom:1.5rem}
@@ -131,11 +131,21 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:-.01e
 main .section.section-alt,main .section.section-alt+.section{padding-top:var(--gap)}
 @media(max-width:600px){.hero-actions .btn{width:100%;justify-content:center;text-align:center;font-size:1rem!important;padding:.8rem 1rem!important}}
 .nav-logo{gap:.6rem}.nav-logo b{font-weight:400}.nav-logo .cs-mark{width:66px;height:28px}.cs-flogo{width:150px;height:auto;margin-bottom:2rem;display:block}
-@media(max-width:900px){.phero-bg,.hero>.hero-bg,.blog-hero-bg{filter:brightness(.62)}}
+@media(max-width:900px){}
 @media(max-width:1280px) and (min-width:901px){.nav-links{gap:1rem}.nav-links a{font-size:.85rem}.nav-logo .cs-mark{width:52px;height:22px}}
 .faq details{border:0!important;background:var(--surface);margin-bottom:.5rem;padding:0 1.25rem}.section-alt .faq details,.faq.on-surface details{background:var(--surface2)}
 .hero-event{border-width:4px 0 0!important}
 .nav-links a:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Photo beside the words on desktop, above them on a phone, so nothing covers a face */
+.phero.phero,.hero-split,.blog-hero.blog-hero{background:#141414;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(620px,72vh)}
+.phero .phero-bg,.hero-split .hero-bg,.blog-hero .blog-hero-bg{left:auto;right:0;width:46%}
+.blog-hero-bg::after{display:none}
+.phero-content.phero-content,.hero-split>*:not(.hero-bg),.blog-hero-content{max-width:min(760px,46vw)}
+.phero.phero h1,.hero-split h1,.blog-hero.blog-hero h1{font-size:clamp(3.2rem,6vw,6rem);text-wrap:balance}
+@media(max-width:900px){
+.phero.phero,.hero-split,.blog-hero.blog-hero{display:block;min-height:0;padding-top:0;padding-bottom:2.5rem;margin-top:60px}
+.phero .phero-bg,.hero-split .hero-bg,.blog-hero .blog-hero-bg{position:relative;inset:auto;width:auto;height:66vw;max-height:460px;margin:0 calc(-1*var(--gutter)) 1.75rem;filter:none!important}
+.phero-content.phero-content,.hero-split>*:not(.hero-bg),.blog-hero-content{max-width:none}}
 </style>
 <script type="application/ld+json">
 {
