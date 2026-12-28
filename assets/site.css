@@ -34,7 +34,7 @@
 /* Hero: words on the left, a real photograph on the right */
 .cs-hero.cs-hero{position:relative;overflow:hidden;margin-top:60px;min-height:min(560px,70vh);display:flex;flex-direction:column;justify-content:center;padding:4rem 5vw!important;background:#141414;border:0;text-align:left}
 .cs-hero>*:not(.cs-pic){position:relative;z-index:1;width:100%;max-width:min(720px,49vw)!important}
-.cs-pic{position:absolute;top:0;right:0;width:44%;height:100%;object-fit:cover;display:block}
+.cs-pic{position:absolute;top:0;right:0;width:46%;height:100%;object-fit:cover;display:block}
 #hero.cs-hero{display:flex}
 div[style*="height:60px"]+.cs-hero.cs-hero{margin-top:0}
 .cs-hero.cs-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4.3vw,4.4rem)!important;line-height:.95!important;letter-spacing:0;color:#f4f4ef;margin-bottom:1rem;text-wrap:balance}
